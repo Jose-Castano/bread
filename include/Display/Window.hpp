@@ -1,5 +1,6 @@
 #pragma once
 #include "Display/Display.hpp"
+#include "Math/rect_2d.h"
 
 
 struct Window
@@ -12,6 +13,9 @@ struct Window
 
     Window(Mem::Allocator& allocator, Core::Opaque* user_data, Display::HandleEventFn handle_event);
     ~Window();
+
+    void enable_cpu_raster();
+    void cpu_present(MemoryAddress pixels, const Rect2DI& dest, const Rect2DI& source);
 
     void poll();
     

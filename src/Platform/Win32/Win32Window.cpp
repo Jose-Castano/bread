@@ -151,15 +151,28 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 	break;
 	case WM_SIZE:
 	{
-		GetWindowRect(handle, &window_data.window_rect);
+		i32 new_width = LOWORD(lparam);
+        i32 new_height = HIWORD(lparam);
+
+		// only for raster
+		if(window_data.dc != 0)
+		{
+			window_data.bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    		window_data.bmi.bmiHeader.biWidth = new_width;
+			// we use bottom left, check: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-bitmapinfoheader
+    		window_data.bmi.bmiHeader.biHeight = new_height;
+    		window_data.bmi.bmiHeader.biPlanes = 1;
+    		window_data.bmi.bmiHeader.biBitCount = 32;
+    		window_data.bmi.bmiHeader.biCompression = BI_RGB;
+		}
 
 		InputEventWindowResize event =
 		{
 			Event{EventType::WindowResize},
 			window,
 			Vector2I(
-				window_data.window_rect.right - window_data.window_rect.left,
-				window_data.window_rect.bottom - window_data.window_rect.top
+				new_width,
+				new_height
 			),
 		};
 		
@@ -229,29 +242,55 @@ Window::Window(Mem::Allocator& allocator, Core::Opaque* user_data, Display::Hand
 
 	AdjustWindowRectExForDpi(&window_rect, WS_OVERLAPPEDWINDOW, false, WS_EX_OVERLAPPEDWINDOW, GetDpiForSystem());
 
-	window_data.window_rect = window_rect;
 	window_data.handle = CreateWindowExA(
 		WS_EX_OVERLAPPEDWINDOW, Win32Window::WindowClassName, Display::DefaultTitle, WS_OVERLAPPEDWINDOW,
 		CW_USEDEFAULT, CW_USEDEFAULT, window_rect.right - window_rect.left, window_rect.bottom - window_rect.top,
 		0, 0, GetModuleHandleA(nullptr), 0
 	);
+	GetWindowRect(window_data.handle, &window_data.window_rect);
 
 	SetWindowLongPtrA(window_data.handle, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
 
 	ShowWindow(window_data.handle, SW_SHOW);
 
 	window_data.surface = GPU::surface_create({.window_native_handle = get_native_handle()});
+
+	window_data.dc = NULL;
 }
 
 Window::~Window()
 {
 	Win32Window& window_data = _get_window_impl(impl);
 
+	if(window_data.dc != NULL)
+	{
+		ReleaseDC(window_data.handle, window_data.dc);
+	}
+
 	GPU::surface_destroy(window_data.surface);
 	
 	DestroyWindow(window_data.handle);
 
 	allocator.free(Mem::to_bytes(Slice<u8>(impl->cast<u8*>(), 1)));
+}
+
+void Window::enable_cpu_raster()
+{
+	Win32Window& window_data = _get_window_impl(impl);
+	window_data.dc = GetDC(window_data.handle);
+}
+
+void Window::cpu_present(MemoryAddress pixels, const Rect2DI& dest, const Rect2DI& source)
+{
+	Win32Window& window_data = _get_window_impl(impl);
+	
+	DebugAssert(window_data.dc != NULL, "invalid dc, make sure to call enable_cpu_raster");
+
+	StretchDIBits(
+		window_data.dc, dest.position.x, dest.position.y, dest.size.width, dest.size.height,
+		source.position.x, source.position.y, source.size.width, source.size.height,
+		reinterpret_cast<const void*>(pixels), &window_data.bmi, DIB_RGB_COLORS, SRCCOPY
+	);
 }
 
 void Window::poll()
