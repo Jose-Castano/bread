@@ -33,7 +33,7 @@ struct Delegate<T(TArgs...)>
 
     ~Delegate()
     {
-        if ((reserved.ptr())
+        if (reserved.ptr())
         {
             allocator.free(reserved);
         }

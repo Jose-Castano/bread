@@ -37,7 +37,7 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
     get_data().output_device.audio_client->GetMixFormat(&mix_format);
     WAVEFORMATEXTENSIBLE* extensible = reinterpret_cast<WAVEFORMATEXTENSIBLE*>(mix_format);
 
-    if ((mix_format->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
+    if (mix_format->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
     {
         // SubFormat == X causes a call to memcmp
         if (Mem::compare(Mem::to_const_bytes(Slice(&extensible->SubFormat, 1)),
@@ -71,7 +71,7 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
     WAVEFORMATEX* format = {};
     WAVEFORMATEX* closest_format = nullptr;
     HRESULT result = get_data().output_device.audio_client->IsFormatSupported(AUDCLNT_SHAREMODE_SHARED, mix_format, &closest_format);
-    if ((((((SUCCEEDED(result) && closest_format != nullptr)
+    if (SUCCEEDED(result) && closest_format != nullptr)
     {
         format = closest_format;
         CoTaskMemFree(mix_format);
