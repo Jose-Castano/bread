@@ -69,7 +69,7 @@ struct [[nodiscard]] BaseIterator
 	{
 		for (auto it = self.begin(); it != self.end(); ++it)
 		{
-			if(opt(*it))
+			if (opt(*it))
 			{
 				func(*it);
 			}

@@ -53,7 +53,7 @@ struct FormatString
 		{
 			if (chars[i] == '{')
 			{
-				if(i + 1 != len && chars[i + 1] != '{')
+				if (i + 1 != len && chars[i + 1] != '{')
 				{
 					Format::__fail_compile_time_on(
 						i + 1 == len || chars[i + 1] != '}',
@@ -162,7 +162,7 @@ void __format_single_argument(const IO::Writer& writer, T&& arg)
 		writer.write(Mem::to_const_bytes(StringView("[")));
 		for (usize i = 0; i < arg.len; i++)
 		{
-			if(i != 0)
+			if (i != 0)
 			{
 				writer.write(Mem::to_const_bytes(StringView(", ")));
 			}

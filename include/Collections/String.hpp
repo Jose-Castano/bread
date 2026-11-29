@@ -42,7 +42,7 @@ struct [[nodiscard]] String
         );
         count = 0;
 
-        if(!initial_content.null())
+        if (!initial_content.null())
         {
             Mem::copy(chars, initial_content);
             count = initial_content.len;
@@ -51,7 +51,7 @@ struct [[nodiscard]] String
 
     ~String()
     {
-        if(chars.ptr())
+        if (chars.ptr())
         {
             allocator.free(Mem::to_bytes(chars));
             chars = {};

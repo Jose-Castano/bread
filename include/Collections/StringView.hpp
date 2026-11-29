@@ -50,12 +50,12 @@ struct [[nodiscard]] BaseStringView : Slice<const T>
 
     [[nodiscard]] constexpr bool ends_with(const BaseStringView& str) const
     {
-        if(Base::len < str.len)
+        if (Base::len < str.len)
         {
             return false;
         }
         
-        if(Mem::compare(Slice(Base::items + (Base::len - str.len), str.len), str))
+        if (Mem::compare(Slice(Base::items + (Base::len - str.len), str.len), str))
         {
             return true;
         }
@@ -65,7 +65,7 @@ struct [[nodiscard]] BaseStringView : Slice<const T>
 
     [[nodiscard]] constexpr BaseStringView trim() const
     {
-        if(Base::len == 0)
+        if (Base::len == 0)
         {
             return BaseStringView();
         }
@@ -73,7 +73,7 @@ struct [[nodiscard]] BaseStringView : Slice<const T>
         const BaseStringView& self = *this;
         usize begin = 0;
 
-        while(begin < self.len &&
+        while (begin < self.len &&
             (self[begin] == ' '
             || self[begin] == '\n'
             || self[begin] == '\r'
@@ -85,7 +85,7 @@ struct [[nodiscard]] BaseStringView : Slice<const T>
 
         usize end = self.len - 1;
 
-        while(self[end] == ' '
+        while (self[end] == ' '
             || self[end] == '\n'
             || self[end] == '\r'
             || self[end] == '\t'

@@ -156,7 +156,7 @@ void android_loop(android_app* app)
             break;
         }
         
-        if(running && initialized)
+        if (running && initialized)
         {
             engine.step();
         }

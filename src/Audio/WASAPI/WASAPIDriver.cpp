@@ -37,15 +37,15 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
     get_data().output_device.audio_client->GetMixFormat(&mix_format);
     WAVEFORMATEXTENSIBLE* extensible = reinterpret_cast<WAVEFORMATEXTENSIBLE*>(mix_format);
 
-    if(mix_format->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
+    if ((mix_format->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
     {
         // SubFormat == X causes a call to memcmp
-        if(Mem::compare(Mem::to_const_bytes(Slice(&extensible->SubFormat, 1)),
+        if (Mem::compare(Mem::to_const_bytes(Slice(&extensible->SubFormat, 1)),
             Mem::to_const_bytes(Slice(&KSDATAFORMAT_SUBTYPE_PCM, 1))))
         {
             get_data().output_device.wave_format = WAVE_FORMAT_PCM;
         }
-        else if(Mem::compare(Mem::to_const_bytes(Slice(&extensible->SubFormat, 1)),
+        else if (Mem::compare(Mem::to_const_bytes(Slice(&extensible->SubFormat, 1)),
             Mem::to_const_bytes(Slice(&KSDATAFORMAT_SUBTYPE_IEEE_FLOAT, 1))))
         {
             get_data().output_device.wave_format = WAVE_FORMAT_IEEE_FLOAT;
@@ -55,11 +55,11 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
             WASAPIFailOn(true, "unknown data format");
         }
     }
-    else if(mix_format->wFormatTag == WAVE_FORMAT_PCM)
+    else if (mix_format->wFormatTag == WAVE_FORMAT_PCM)
     {
         get_data().output_device.wave_format = WAVE_FORMAT_PCM;
     }
-    else if(mix_format->wFormatTag == WAVE_FORMAT_IEEE_FLOAT)
+    else if (mix_format->wFormatTag == WAVE_FORMAT_IEEE_FLOAT)
     {
         get_data().output_device.wave_format = WAVE_FORMAT_IEEE_FLOAT;
     }
@@ -71,7 +71,7 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
     WAVEFORMATEX* format = {};
     WAVEFORMATEX* closest_format = nullptr;
     HRESULT result = get_data().output_device.audio_client->IsFormatSupported(AUDCLNT_SHAREMODE_SHARED, mix_format, &closest_format);
-    if(SUCCEEDED(result) && closest_format != nullptr)
+    if ((((((SUCCEEDED(result) && closest_format != nullptr)
     {
         format = closest_format;
         CoTaskMemFree(mix_format);
@@ -168,26 +168,26 @@ void WASAPIDriver::output_send_frames(const Slice<Audio::Frame>& frames)
     f32* buffer_out_f = reinterpret_cast<f32*>(buffer_out);
 
     // TODO: 16/24/32 PCM format support
-    if(get_data().output_device.wave_format == WAVE_FORMAT_IEEE_FLOAT)
+    if (get_data().output_device.wave_format == WAVE_FORMAT_IEEE_FLOAT)
     {
-        if(get_data().output_device.channels >= 2)
+        if (get_data().output_device.channels >= 2)
         {
-            for(usize i = 0; i < frame_count; i++)
+            for (usize i = 0; i < frame_count; i++)
             {
                 Audio::Frame frame = frames[i];
 
                 buffer_out_f[(i * get_data().output_device.channels) + 0] = frame.left;
                 buffer_out_f[(i * get_data().output_device.channels) + 1] = frame.right;
                 
-                for(usize j = Audio::OutputChannels; j < get_data().output_device.channels; i++)
+                for (usize j = Audio::OutputChannels; j < get_data().output_device.channels; i++)
                 {
                     buffer_out_f[(i * get_data().output_device.channels) + j] = 0.F;
                 }
             }
         }
-        else if(get_data().output_device.channels == 1)
+        else if (get_data().output_device.channels == 1)
         {
-            for(usize i = 0; i < frame_count; i++)
+            for (usize i = 0; i < frame_count; i++)
             {
                 Audio::Frame frame = frames[i];
 

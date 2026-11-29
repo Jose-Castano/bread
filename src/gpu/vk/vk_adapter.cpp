@@ -11,21 +11,21 @@ VkDriverRenderPassKey VkDriverRenderPassKey::from_rendering_info(const GPU::Rend
 {
     VkDriverRenderPassKey key = {};
 
-    for(usize i = 0; i < rendering_info.render_attachment_formats.len; i++)
+    for (usize i = 0; i < rendering_info.render_attachment_formats.len; i++)
     {
         key.render_attachments[i].attachment.format = static_cast<u32>(rendering_info.render_attachment_formats[i]);
         key.render_attachments[i].attachment.layout = 0;
         key.render_attachments[i].attachment.load_op = 0;
         key.render_attachments[i].attachment.store_op = 0;
     }
-    if(rendering_info.depth_attachment_format != GPU::TextureFormat::Unknown)
+    if (rendering_info.depth_attachment_format != GPU::TextureFormat::Unknown)
     {
         key.depth_attachment.attachment.format = static_cast<u32>(rendering_info.depth_attachment_format);
         key.depth_attachment.attachment.layout = 0;
         key.depth_attachment.attachment.load_op = 0;
         key.depth_attachment.attachment.store_op = 0;
     }
-    if(rendering_info.stencil_attachment_format != GPU::TextureFormat::Unknown)
+    if (rendering_info.stencil_attachment_format != GPU::TextureFormat::Unknown)
     {
         key.stencil_attachment.attachment.format = static_cast<u32>(rendering_info.stencil_attachment_format);
         key.stencil_attachment.attachment.layout = 0;
@@ -40,7 +40,7 @@ VkDriverRenderPassKey VkDriverRenderPassKey::from_render_pass_begin_info(VulkanA
 {
 	VkDriverRenderPassKey key = {};
 
-	for(usize i = 0; i < begin_info.render_attachments.len; i++)
+	for (usize i = 0; i < begin_info.render_attachments.len; i++)
 	{
         key.render_attachments[i].attachment.format = static_cast<u32>(
             adapter->_get_texture_view(begin_info.render_attachments[i].texture_view).format
@@ -50,14 +50,14 @@ VkDriverRenderPassKey VkDriverRenderPassKey::from_render_pass_begin_info(VulkanA
         key.render_attachments[i].attachment.store_op = static_cast<u32>(begin_info.render_attachments[i].store_op);
 	}
 
-    if(begin_info.depth_attachment.texture_view.is_valid())
+    if (begin_info.depth_attachment.texture_view.is_valid())
     {
         key.depth_attachment.attachment.format = static_cast<u32>(adapter->_get_texture_view(begin_info.depth_attachment.texture_view).format);
 		key.depth_attachment.attachment.layout = static_cast<u32>(begin_info.depth_attachment.layout);
 		key.depth_attachment.attachment.load_op = static_cast<u32>(begin_info.depth_attachment.load_op);
 		key.depth_attachment.attachment.store_op = static_cast<u32>(begin_info.depth_attachment.store_op);
     }
-    if(begin_info.stencil_attachment.texture_view.is_valid())
+    if (begin_info.stencil_attachment.texture_view.is_valid())
     {
         key.stencil_attachment.attachment.format = static_cast<u32>(adapter->_get_texture_view(begin_info.stencil_attachment.texture_view).format);
 		key.stencil_attachment.attachment.layout = static_cast<u32>(begin_info.stencil_attachment.layout);
@@ -190,7 +190,7 @@ GPU::SurfaceID VulkanAdapter::surface_create(const GPU::SurfaceCreateInfo &ci)
     surface.window_native_handle = ci.window_native_handle;
     surface.vk_surface = Vulkan::create_surface(this, instance, ci.window_native_handle);
 #elif defined(BREAD_ANDROID)
-    if(dummy_surface == VK_NULL_HANDLE)
+    if (dummy_surface == VK_NULL_HANDLE)
     {
         dummy_surface = Vulkan::create_surface(instance, Display::window_get_native_handle(Display::WindowID()));
     }
@@ -234,7 +234,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
     vk.vkEnumerateDeviceExtensionProperties(pd.vk_physical_device, nullptr, &property_count, device_extensions.ptr());
     
     VKDebugInfo("Device Extensions");
-    for(VkExtensionProperties& extension : device_extensions)
+    for (VkExtensionProperties& extension : device_extensions)
     {
         VKDebugInfo("{}", Vulkan::vulkan_string_to_sv(extension.extensionName));
     }
@@ -248,7 +248,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
 
     Slice vk_families = allocator.array<VkQueueFamilyProperties2>(vk_family_count);
     Slice vk_acquired = allocator.array<u32>(vk_family_count);
-    for(VkQueueFamilyProperties2& vk_family : vk_families)
+    for (VkQueueFamilyProperties2& vk_family : vk_families)
     {
         vk_family.sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2;
         vk_family.pNext = nullptr;
@@ -280,7 +280,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
     );
 
     vk_compute_index = _get_queue_family_for(vk_families, vk_acquired, VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT);
-    if(vk_compute_index != Core::MaxValue<uint32_t>)
+    if (vk_compute_index != Core::MaxValue<uint32_t>)
     {
         vk_acquired[vk_compute_index] = 1;
 
@@ -298,7 +298,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
     }
 
     vk_copy_index = _get_queue_family_for(vk_families, vk_acquired, VK_QUEUE_TRANSFER_BIT);
-    if(vk_copy_index != Core::MaxValue<uint32_t>)
+    if (vk_copy_index != Core::MaxValue<uint32_t>)
     {
         vk_acquired[vk_copy_index] = 1;
 
@@ -318,7 +318,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
     vk_present_index = _get_queue_family_for_present(ld.vk_physical_device, dummy_surface, vk_families);
     VKFailOn(vk_graphics_index == Core::MaxValue<uint32_t> || vk_present_index == Core::MaxValue<uint32_t>,
         "graphics and present queues are required");
-    if(vk_present_index != vk_graphics_index && vk_present_index != vk_compute_index && vk_present_index != vk_copy_index)
+    if (vk_present_index != vk_graphics_index && vk_present_index != vk_compute_index && vk_present_index != vk_copy_index)
     {
         (void)vk_queue_infos.add(
             VkDeviceQueueCreateInfo
@@ -335,12 +335,12 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
 
     // Getting extensions
     Collections::Array<const char*> enabled_extensions{allocator, Core::ArraySize(Vulkan::VkCoreDeviceExtensions), {}};
-    for(usize i = 0; i < Core::ArraySize(Vulkan::VkCoreDeviceExtensions); i++)
+    for (usize i = 0; i < Core::ArraySize(Vulkan::VkCoreDeviceExtensions); i++)
     {
         (void)enabled_extensions.add(Vulkan::VkCoreDeviceExtensions[i]);
     }
 
-    if(add_ext.has_dynamic_rendering)
+    if (add_ext.has_dynamic_rendering)
     {
         (void)enabled_extensions.add(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
         (void)enabled_extensions.add(VK_KHR_DEPTH_STENCIL_RESOLVE_EXTENSION_NAME);
@@ -355,7 +355,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
 
     void* next_info = nullptr;
 
-    if(add_ext.has_dynamic_rendering)
+    if (add_ext.has_dynamic_rendering)
     {
         vk_dynamic_rendering_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES_KHR;
         vk_dynamic_rendering_features.pNext = next_info;
@@ -439,19 +439,19 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
         vk_present_index,
     };
 
-    for(usize i = 0; i < MaxQueueFamilyCount; i++)
+    for (usize i = 0; i < MaxQueueFamilyCount; i++)
     {
         LogicalDevice::QueueFamily& family = ld.families[i];
 
         family.vk_family_index = vk_family_indices[i];
-        if(vk_family_indices[i] == Core::MaxValue<uint32_t>)
+        if (vk_family_indices[i] == Core::MaxValue<uint32_t>)
         {
             continue;
         }
 
         family.vk_queues = get_allocator().array<VkQueue>(vk_families[vk_family_indices[i]].queueFamilyProperties.queueCount);
         family.queue_ids = get_allocator().array<GPU::QueueID>(vk_families[vk_family_indices[i]].queueFamilyProperties.queueCount);
-        for(uint32_t queue_i = 0; queue_i < family.vk_queues.len; queue_i++)
+        for (uint32_t queue_i = 0; queue_i < family.vk_queues.len; queue_i++)
         {
             ld.vk.vkGetDeviceQueue(ld.vk_device, family.vk_family_index, queue_i, &family.vk_queues[queue_i]);
 
@@ -474,7 +474,7 @@ GPU::DeviceID VulkanAdapter::device_create(GPU::PhysicalDeviceID physical_device
     ld.device = device_id;
 
     ld.feature_level = FeatureLevel::Level0;
-    if(ld.additional_extension_support.has_dynamic_rendering)
+    if (ld.additional_extension_support.has_dynamic_rendering)
     {
         ld.feature_level = FeatureLevel::Level1;
     }
@@ -486,11 +486,11 @@ void VulkanAdapter::device_destroy(GPU::DeviceID device)
 {
     LogicalDevice& ld = _get_logical_device(device);
     
-    for(usize i = 0; i < MaxQueueFamilyCount; i++)
+    for (usize i = 0; i < MaxQueueFamilyCount; i++)
     {
         LogicalDevice::QueueFamily& queue_family = ld.families[i];
 
-        if(queue_family.vk_queues.len == 0)
+        if (queue_family.vk_queues.len == 0)
         {
             continue;
         }
@@ -499,7 +499,7 @@ void VulkanAdapter::device_destroy(GPU::DeviceID device)
         get_allocator().free(Mem::to_bytes(queue_family.queue_ids));
     }
     
-    for(RenderPassEntry& it : ld.render_pass_cache.iter())
+    for (RenderPassEntry& it : ld.render_pass_cache.iter())
     {
         ld.vk.vkDestroyFramebuffer(
             ld.vk_device, it.second.vk_framebuffer,
@@ -603,7 +603,7 @@ void VulkanAdapter::swap_chain_destroy(GPU::SwapChainID swap_chain)
     SwapChain& sc = _get_swap_chain(swap_chain);
     LogicalDevice& ld = _get_logical_device(sc.device);
 
-    for(u32 i = 0; i < sc.image_count; i++)
+    for (u32 i = 0; i < sc.image_count; i++)
     {
         texture_view_destroy(sc.images[i].texture_view);
         
@@ -640,14 +640,14 @@ GPU::AcquireResult VulkanAdapter::swap_chain_acquire_next_image(GPU::SwapChainID
     LogicalDevice& ld = _get_logical_device(sc.device);
 
     VkSemaphore vk_semaphore = VK_NULL_HANDLE;
-    if(acquire_info.semaphore.is_valid())
+    if (acquire_info.semaphore.is_valid())
     {
         Semaphore& sem = _get_semaphore(acquire_info.semaphore);
         vk_semaphore = sem.vk_semaphore;
     }
 
     VkFence vk_fence = VK_NULL_HANDLE;
-    if(acquire_info.fence.is_valid())
+    if (acquire_info.fence.is_valid())
     {
         Fence& f = _get_fence(acquire_info.fence);
         vk_fence = f.vk_fence;
@@ -656,11 +656,11 @@ GPU::AcquireResult VulkanAdapter::swap_chain_acquire_next_image(GPU::SwapChainID
     VkResult result = ld.vk.vkAcquireNextImageKHR(sc.vk_device, sc.vk_swapchain, acquire_info.timeout, vk_semaphore, vk_fence, image_index);
     VKFailOn(result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR && result != VK_ERROR_OUT_OF_DATE_KHR, "vkAcquireNextImageKHR({})", Vulkan::result_as_string(result));
 
-    if(result == VK_SUBOPTIMAL_KHR)
+    if (result == VK_SUBOPTIMAL_KHR)
     {
         return GPU::AcquireResult::Suboptimal;
     }
-    if(result == VK_ERROR_OUT_OF_DATE_KHR)
+    if (result == VK_ERROR_OUT_OF_DATE_KHR)
     {
         return GPU::AcquireResult::OutOfDate;
     }
@@ -720,7 +720,7 @@ void VulkanAdapter::fence_reset(Slice<GPU::FenceID> fences)
 
     Slice vk_fences = allocator.array<VkFence>(fences.len);
 
-    for(usize i = 0; i < fences.len; i++)
+    for (usize i = 0; i < fences.len; i++)
     {
         Fence& fence = _get_fence(fences[i]);
         VKFailOn(first_device != fence.device, "fences must share the same device");
@@ -739,7 +739,7 @@ void VulkanAdapter::fence_wait_for(Slice<GPU::FenceID> fences, bool wait_for_all
     Mem::Allocator& allocator = acquire_tmp_allocator();
     
     Slice vk_fences = allocator.array<VkFence>(fences.len);
-    for(usize i = 0; i < fences.len; i++)
+    for (usize i = 0; i < fences.len; i++)
     {
         Fence& fence = _get_fence(fences[i]);
         VKFailOn(first_device != fence.device, "fences must share the same device");
@@ -811,7 +811,7 @@ void VulkanAdapter::queue_execute_command_buffer(GPU::QueueID queue, const GPU::
 
     Slice vk_wait_semaphores = allocator.array<VkSemaphore>(execute_info.wait_semaphores.len);
     Slice vk_wait_stages = allocator.array<VkPipelineStageFlags>(execute_info.wait_stages.len);
-    for(usize i = 0; i < execute_info.wait_semaphores.len; i++)
+    for (usize i = 0; i < execute_info.wait_semaphores.len; i++)
     {
         Semaphore& semaphore = _get_semaphore(execute_info.wait_semaphores[i]);
         vk_wait_semaphores[i] = semaphore.vk_semaphore;
@@ -819,21 +819,21 @@ void VulkanAdapter::queue_execute_command_buffer(GPU::QueueID queue, const GPU::
     }
 
     Slice vk_signal_semaphores = allocator.array<VkSemaphore>(execute_info.signal_semaphores.len);
-    for(usize i = 0; i < execute_info.signal_semaphores.len; i++)
+    for (usize i = 0; i < execute_info.signal_semaphores.len; i++)
     {
         Semaphore& sem = _get_semaphore(execute_info.signal_semaphores[i]);
         vk_signal_semaphores[i] = sem.vk_semaphore;
     }
 
     Slice vk_command_buffers = allocator.array<VkCommandBuffer>(execute_info.command_buffers.len);
-    for(usize i = 0; i < execute_info.command_buffers.len; i++)
+    for (usize i = 0; i < execute_info.command_buffers.len; i++)
     {
         CommandBuffer& cmd_buffer = _get_command_buffer(execute_info.command_buffers[i]);
         vk_command_buffers[i] = cmd_buffer.vk_command_buffer;
     }
 
     VkFence vk_fence = VK_NULL_HANDLE;
-    if(execute_info.fence.is_valid())
+    if (execute_info.fence.is_valid())
     {
         Fence& f = _get_fence(execute_info.fence);
         vk_fence = f.vk_fence;
@@ -863,14 +863,14 @@ GPU::AcquireResult VulkanAdapter::queue_present(GPU::QueueID queue, const GPU::Q
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_wait_semaphores = allocator.array<VkSemaphore>(present_info.wait_semaphores.len);
-    for(usize i = 0; i < present_info.wait_semaphores.len; i++)
+    for (usize i = 0; i < present_info.wait_semaphores.len; i++)
     {
         Semaphore& sem = _get_semaphore(present_info.wait_semaphores[i]);
         vk_wait_semaphores[i] = sem.vk_semaphore;
     }
 
     Slice vk_swapchains = allocator.array<VkSwapchainKHR>(present_info.swapchains.len);
-    for(usize i = 0; i < present_info.swapchains.len; i++)
+    for (usize i = 0; i < present_info.swapchains.len; i++)
     {
         SwapChain& sc = _get_swap_chain(present_info.swapchains[i]);
         vk_swapchains[i] = sc.vk_swapchain;
@@ -892,11 +892,11 @@ GPU::AcquireResult VulkanAdapter::queue_present(GPU::QueueID queue, const GPU::Q
     VkResult call_result = ld.vk.vkQueuePresentKHR(q.vk_queue, &vk_present_info);
     VKFailOn(call_result != VK_SUCCESS && call_result != VK_SUBOPTIMAL_KHR && call_result != VK_ERROR_OUT_OF_DATE_KHR, "vkQueuePresentKHR({})", Vulkan::result_as_string(call_result));
 
-    if(call_result == VK_SUBOPTIMAL_KHR)
+    if (call_result == VK_SUBOPTIMAL_KHR)
     {
         return GPU::AcquireResult::Suboptimal;
     }
-    if(call_result == VK_ERROR_OUT_OF_DATE_KHR)
+    if (call_result == VK_ERROR_OUT_OF_DATE_KHR)
     {
         return GPU::AcquireResult::OutOfDate;
     }
@@ -925,23 +925,23 @@ GPU::MemoryHeapID VulkanAdapter::memory_heap_create(GPU::DeviceID device, const 
     uint32_t vk_type_index = Core::MaxValue<uint32_t>;
     VkMemoryPropertyFlags vk_memory_flags = VkUtils::_vk_get_memory_properties(ci.heap_usage);
 
-    for(uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
+    for (uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
     {
         VkMemoryType mem_type = ld.vk_physical_device_memory_properties.memoryTypes[i];
-        if((mem_type.propertyFlags & vk_memory_flags) == vk_memory_flags)
+        if ((mem_type.propertyFlags & vk_memory_flags) == vk_memory_flags)
         {
             vk_type_index = i;
             break;
         }
     }
 
-    if(vk_type_index == Core::MaxValue<uint32_t> && ci.heap_usage == GPU::HeapUsage::CPUGPUCoherent)
+    if (vk_type_index == Core::MaxValue<uint32_t> && ci.heap_usage == GPU::HeapUsage::CPUGPUCoherent)
     {
         vk_memory_flags = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
-        for(uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
+        for (uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
         {
             VkMemoryType mem_type = ld.vk_physical_device_memory_properties.memoryTypes[i];
-            if((mem_type.propertyFlags & vk_memory_flags) == vk_memory_flags)
+            if ((mem_type.propertyFlags & vk_memory_flags) == vk_memory_flags)
             {
                 vk_type_index = i;
                 break;
@@ -1064,9 +1064,9 @@ GPU::MemoryRequirements VulkanAdapter::buffer_get_memory_requirements(GPU::Buffe
         .heap_usage = GPU::HeapUsage::Unknown,
     };
 
-    for(uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
+    for (uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
     {
-        if(!Core::HasValue((1 << i) & vk_memory_requirements.memoryRequirements.memoryTypeBits))
+        if (!Core::HasValue((1 << i) & vk_memory_requirements.memoryRequirements.memoryTypeBits))
         {
             continue;
         }
@@ -1225,9 +1225,9 @@ GPU::MemoryRequirements VulkanAdapter::texture_get_memory_requirements(GPU::Text
         .heap_usage = GPU::HeapUsage::Unknown,
     };
 
-    for(uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
+    for (uint32_t i = 0; i < ld.vk_physical_device_memory_properties.memoryTypeCount; i++)
     {
-        if(!Core::HasValue((1 << i) & vk_memory_requirements.memoryRequirements.memoryTypeBits))
+        if (!Core::HasValue((1 << i) & vk_memory_requirements.memoryRequirements.memoryTypeBits))
         {
             continue;
         }
@@ -1324,7 +1324,7 @@ GPU::DescriptorSetLayoutID VulkanAdapter::descriptor_set_layout_create(GPU::Devi
     layout.descriptor_set_layout = descriptor_set_layout_id;
 
     Slice vk_bindings = allocator.array<VkDescriptorSetLayoutBinding>(ci.bindings.len);
-    for(usize i = 0; i < ci.bindings.len; i++)
+    for (usize i = 0; i < ci.bindings.len; i++)
     {
         vk_bindings[i] =
         {
@@ -1373,7 +1373,7 @@ GPU::DescriptorPoolID VulkanAdapter::descriptor_pool_create(GPU::DeviceID device
     descriptor_pool.descriptor_pool = descriptor_pool_id;
 
     Slice vk_pool_sizes = allocator.array<VkDescriptorPoolSize>(ci.sizes.len);
-    for(usize i = 0; i < vk_pool_sizes.len; i++)
+    for (usize i = 0; i < vk_pool_sizes.len; i++)
     {
         vk_pool_sizes[i] =
         {
@@ -1413,7 +1413,7 @@ void VulkanAdapter::descriptor_pool_reset(GPU::DescriptorPoolID descriptor_pool)
     LogicalDevice& ld = _get_logical_device(pool.device);
 
     ld.vk.vkResetDescriptorPool(pool.vk_device, pool.vk_descriptor_pool, VkDescriptorPoolResetFlags());
-    for(GPU::DescriptorSetID set : pool.allocated_sets.iter())
+    for (GPU::DescriptorSetID set : pool.allocated_sets.iter())
     {
         descriptor_sets.remove(set);
     }
@@ -1429,7 +1429,7 @@ void VulkanAdapter::descriptor_set_allocate(GPU::DeviceID device, const GPU::Des
 
     Slice vk_set_layouts = allocator.array<VkDescriptorSetLayout>(ci.set_layouts.len);
     Slice vk_sets = allocator.array<VkDescriptorSet>(ci.set_layouts.len);
-    for(usize i = 0; i < vk_set_layouts.len; i++)
+    for (usize i = 0; i < vk_set_layouts.len; i++)
     {
         vk_set_layouts[i] = _get_descriptor_set_layout(ci.set_layouts[i]).vk_set_layout;
     }
@@ -1446,7 +1446,7 @@ void VulkanAdapter::descriptor_set_allocate(GPU::DeviceID device, const GPU::Des
     VkResult result = ld.vk.vkAllocateDescriptorSets(ld.vk_device, &vk_allocate_set_info, vk_sets.ptr());
     VKFailOn(result != VK_SUCCESS, "vkAllocateDescriptorSets({})", Vulkan::result_as_string(result));
 
-    for(usize i = 0; i < vk_sets.len; i++)
+    for (usize i = 0; i < vk_sets.len; i++)
     {
         out_descriptor_sets[i] = descriptor_sets.add(DescriptorSet());
 
@@ -1469,7 +1469,7 @@ void VulkanAdapter::descriptor_set_free(GPU::DescriptorPoolID descriptor_pool, c
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_sets = allocator.array<VkDescriptorSet>(_descriptor_sets.len);
-    for(usize i = 0; i < vk_sets.len; i++)
+    for (usize i = 0; i < vk_sets.len; i++)
     {
         vk_sets[i] = _get_descriptor_set(_descriptor_sets[i]).vk_descriptor_set;
     }
@@ -1480,7 +1480,7 @@ void VulkanAdapter::descriptor_set_free(GPU::DescriptorPoolID descriptor_pool, c
     );
     VKFailOn(result != VK_SUCCESS, "vkFreeDescriptorSets({})", Vulkan::result_as_string(result));
 
-    for(usize i = 0; i < vk_sets.len; i++)
+    for (usize i = 0; i < vk_sets.len; i++)
     {
         descriptor_sets.remove(_descriptor_sets[i]);
         pool.allocated_sets.remove(_descriptor_sets[i]);
@@ -1496,14 +1496,14 @@ void VulkanAdapter::descriptor_set_update_descriptors(GPU::DeviceID device, cons
 
     usize total_buffer_infos = 0;
     usize total_image_infos = 0;
-    for(usize i = 0; i < update_info.write_infos.len; i++)
+    for (usize i = 0; i < update_info.write_infos.len; i++)
     {
-        if(update_info.write_infos[i].type == GPU::DescriptorType::UniformBuffer
+        if (update_info.write_infos[i].type == GPU::DescriptorType::UniformBuffer
             || update_info.write_infos[i].type == GPU::DescriptorType::StorageBuffer)
         {
             total_buffer_infos += update_info.write_infos[i].buffers.len;
         }
-        else if(update_info.write_infos[i].type == GPU::DescriptorType::CombinedTextureSampler)
+        else if (update_info.write_infos[i].type == GPU::DescriptorType::CombinedTextureSampler)
         {
             total_image_infos += update_info.write_infos[i].textures.len;
         }
@@ -1514,7 +1514,7 @@ void VulkanAdapter::descriptor_set_update_descriptors(GPU::DeviceID device, cons
     usize vk_buffer_infos_index = 0;
     usize vk_image_infos_index = 0;
 
-    for(usize i = 0; i < update_info.write_infos.len; i++)
+    for (usize i = 0; i < update_info.write_infos.len; i++)
     {
         const GPU::WriteDescriptorInfo& write_info = update_info.write_infos[i];
         vk_write_descriptor[i] =
@@ -1538,7 +1538,7 @@ void VulkanAdapter::descriptor_set_update_descriptors(GPU::DeviceID device, cons
         {
             vk_write_descriptor[i].pBufferInfo = &vk_buffer_infos[vk_buffer_infos_index];
             vk_write_descriptor[i].descriptorCount = static_cast<uint32_t>(write_info.buffers.len);
-            for(usize buffer_i = 0; buffer_i < write_info.buffers.len; buffer_i++)
+            for (usize buffer_i = 0; buffer_i < write_info.buffers.len; buffer_i++)
             {
                 const GPU::DescriptorBufferInfo& buffer_info = write_info.buffers[buffer_i];
 
@@ -1556,7 +1556,7 @@ void VulkanAdapter::descriptor_set_update_descriptors(GPU::DeviceID device, cons
         {
             vk_write_descriptor[i].pImageInfo = &vk_image_infos[vk_image_infos_index];
             vk_write_descriptor[i].descriptorCount = static_cast<uint32_t>(write_info.textures.len);
-            for(usize texture_i = 0; texture_i < write_info.textures.len; texture_i++)
+            for (usize texture_i = 0; texture_i < write_info.textures.len; texture_i++)
             {
                 const GPU::DescriptorTextureInfo& texture_info = write_info.textures[texture_i];
 
@@ -1594,7 +1594,7 @@ GPU::PipelineLayoutID VulkanAdapter::pipeline_layout_create(GPU::DeviceID device
     pipe_layout.pipeline_layout = pipeline_layout_id;
 
     Slice vk_push_ranges = allocator.array<VkPushConstantRange>(ci.constant_blocks.len);
-    for(usize i = 0; i < ci.constant_blocks.len; i++)
+    for (usize i = 0; i < ci.constant_blocks.len; i++)
     {
         vk_push_ranges[i] =
         {
@@ -1605,7 +1605,7 @@ GPU::PipelineLayoutID VulkanAdapter::pipeline_layout_create(GPU::DeviceID device
     }
 
     Slice vk_set_layouts = allocator.array<VkDescriptorSetLayout>(ci.set_layouts.len);
-    for(usize i = 0; i < ci.set_layouts.len; i++)
+    for (usize i = 0; i < ci.set_layouts.len; i++)
     {
         vk_set_layouts[i] = _get_descriptor_set_layout(ci.set_layouts[i]).vk_set_layout;
     }
@@ -1650,7 +1650,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
 
     Slice vk_shader_stages = allocator.array<VkPipelineShaderStageCreateInfo>(ci.shader_stages.len);
 
-    for(usize i = 0; i < ci.shader_stages.len; i++)
+    for (usize i = 0; i < ci.shader_stages.len; i++)
     {
         Slice null_terminated = allocator.array<char>(ci.shader_stages[i].name.len + 1);
         Mem::copy(null_terminated, ci.shader_stages[i].name);
@@ -1671,7 +1671,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
     Slice vk_vertex_bindings = allocator.array<VkVertexInputBindingDescription>(ci.vertex_input.bindings.len);
     Slice vk_vertex_attributes = allocator.array<VkVertexInputAttributeDescription>(ci.vertex_input.attributes.len);
     
-    for(usize i = 0; i < ci.vertex_input.bindings.len; i++)
+    for (usize i = 0; i < ci.vertex_input.bindings.len; i++)
     {
         vk_vertex_bindings[i] =
         {
@@ -1681,7 +1681,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
         };
     }
 
-    for(usize i = 0; i < ci.vertex_input.attributes.len; i++)
+    for (usize i = 0; i < ci.vertex_input.attributes.len; i++)
     {
         vk_vertex_attributes[i] =
         {
@@ -1770,7 +1770,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
     };
 
     Slice vk_color_blend_attachments = allocator.array<VkPipelineColorBlendAttachmentState>(ci.color_blend_state.attachments.len);
-    for(usize i = 0; i < ci.color_blend_state.attachments.len; i++)
+    for (usize i = 0; i < ci.color_blend_state.attachments.len; i++)
     {
         vk_color_blend_attachments[i] =
         {
@@ -1812,7 +1812,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
     VkPipelineLayout vk_pipeline_layout = _get_pipeline_layout(ci.pipeline_layout).vk_pipeline_layout;
 
     Slice vk_color_attachment_formats = allocator.array<VkFormat>(ci.rendering_info.render_attachment_formats.len);
-    for(usize i = 0; i < vk_color_attachment_formats.len; i++)
+    for (usize i = 0; i < vk_color_attachment_formats.len; i++)
     {
         vk_color_attachment_formats[i] = VkUtils::_vk_get_texture_format(ci.rendering_info.render_attachment_formats[i]);
     }
@@ -1831,7 +1831,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
     };
 
     RenderPassCache* render_pass = nullptr;
-    if(ld.feature_level == FeatureLevel::Level0)
+    if (ld.feature_level == FeatureLevel::Level0)
     {
         render_pass = &_get_render_pass_for_pipeline(ld, ci.rendering_info);
     }
@@ -1866,7 +1866,7 @@ GPU::PipelineID VulkanAdapter::pipeline_create(GPU::DeviceID device, const GPU::
     VKFailOn(result != VK_SUCCESS, "vkCreateGraphicsPipelines({})", Vulkan::result_as_string(result));
 
     // destroy shader modules
-    for(usize i = 0; i < ci.shader_stages.len; i++)
+    for (usize i = 0; i < ci.shader_stages.len; i++)
     {
         ld.vk.vkDestroyShaderModule(ld.vk_device, vk_shader_stages[i].module, Vulkan::allocation_callbacks(this));
     }
@@ -1991,7 +1991,7 @@ void VulkanAdapter::command_buffer_begin_renderpass(GPU::CommandBufferID command
 
     u32 vk_attachment_count = static_cast<u32>(begin_info.render_attachments.len) + u32(has_depth);
 
-    for(usize i = 0; i < begin_info.render_attachments.len; i++)
+    for (usize i = 0; i < begin_info.render_attachments.len; i++)
     {
         vk_clear_values[i].color =
         {
@@ -2005,7 +2005,7 @@ void VulkanAdapter::command_buffer_begin_renderpass(GPU::CommandBufferID command
         };
     }
 
-    if(has_depth)
+    if (has_depth)
     {
         vk_clear_values[GPU::MaxRenderAttachmentCount] =
         {
@@ -2041,7 +2041,7 @@ void VulkanAdapter::command_buffer_begin_renderpass(GPU::CommandBufferID command
 
         // render attachment and depth + stencil
         VkImageView vk_image_views[GPU::MaxRenderAttachmentCount + 2] = {};
-        for(usize i = 0; i < begin_info.render_attachments.len; i++)
+        for (usize i = 0; i < begin_info.render_attachments.len; i++)
         {
             vk_image_views[i] = _get_texture_view(begin_info.render_attachments[i].texture_view).vk_image_view;
         }
@@ -2078,7 +2078,7 @@ void VulkanAdapter::command_buffer_begin_renderpass(GPU::CommandBufferID command
     case FeatureLevel::Level1:
     {
         VkRenderingAttachmentInfoKHR vk_color_attachments[GPU::MaxRenderAttachmentCount] = {};
-        for(usize i = 0; i < begin_info.render_attachments.len; i++)
+        for (usize i = 0; i < begin_info.render_attachments.len; i++)
         {
             vk_color_attachments[i] =
             {
@@ -2098,7 +2098,7 @@ void VulkanAdapter::command_buffer_begin_renderpass(GPU::CommandBufferID command
         VkRenderingAttachmentInfo vk_depth_attachment = {};
         bool has_depth = begin_info.depth_attachment.texture_view.is_valid();
 
-        if(has_depth)
+        if (has_depth)
         {
             vk_depth_attachment =
             {
@@ -2178,7 +2178,7 @@ void VulkanAdapter::command_buffer_pipeline_barrier(GPU::CommandBufferID command
     VkPipelineStageFlags vk_dest_stages = VkUtils::_vk_get_pipeline_stages(pipeline_barrier.dest_stages);
 
     Slice vk_memory_barries = allocator.array<VkMemoryBarrier>(pipeline_barrier.memory_barriers.len);
-    for(usize i = 0; i < vk_memory_barries.len; i++)
+    for (usize i = 0; i < vk_memory_barries.len; i++)
     {
         vk_memory_barries[i] =
         {
@@ -2190,7 +2190,7 @@ void VulkanAdapter::command_buffer_pipeline_barrier(GPU::CommandBufferID command
     }
 
     Slice vk_buffer_barries = allocator.array<VkBufferMemoryBarrier>(pipeline_barrier.buffer_barriers.len);
-    for(usize i = 0; i < vk_buffer_barries.len; i++)
+    for (usize i = 0; i < vk_buffer_barries.len; i++)
     {
         Buffer& buffer = _get_buffer(pipeline_barrier.buffer_barriers[i].buffer);
         vk_buffer_barries[i] =
@@ -2208,7 +2208,7 @@ void VulkanAdapter::command_buffer_pipeline_barrier(GPU::CommandBufferID command
     }
 
     Slice vk_image_barries = allocator.array<VkImageMemoryBarrier>(pipeline_barrier.texture_barriers.len);
-    for(usize i = 0; i < vk_image_barries.len; i++)
+    for (usize i = 0; i < vk_image_barries.len; i++)
     {
         Texture& tex = _get_texture(pipeline_barrier.texture_barriers[i].texture);
         vk_image_barries[i] =
@@ -2251,7 +2251,7 @@ void VulkanAdapter::command_buffer_copy_buffer_to_texture(GPU::CommandBufferID c
     Texture& dest_texture = _get_texture(copy_info.dest_texture);
 
     Slice vk_regions = allocator.array<VkBufferImageCopy>(copy_info.regions.len);
-    for(usize i = 0; i < vk_regions.len; i++)
+    for (usize i = 0; i < vk_regions.len; i++)
     {
         vk_regions[i] =
         {
@@ -2298,7 +2298,7 @@ void VulkanAdapter::command_buffer_copy_buffer(GPU::CommandBufferID command_buff
     Buffer& dest_buffer = _get_buffer(copy_info.dest_buffer);
 
     Slice vk_regions = allocator.array<VkBufferCopy>(copy_info.copy_regions.len);
-    for(usize i = 0; i < copy_info.copy_regions.len; i++)
+    for (usize i = 0; i < copy_info.copy_regions.len; i++)
     {
         vk_regions[i] =
         {
@@ -2334,7 +2334,7 @@ void VulkanAdapter::command_buffer_bind_descriptor_sets(GPU::CommandBufferID com
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_descriptor_sets = allocator.array<VkDescriptorSet>(descriptor_sets.len);
-    for(usize i = 0; i < descriptor_sets.len; i++)
+    for (usize i = 0; i < descriptor_sets.len; i++)
     {
         vk_descriptor_sets[i] = _get_descriptor_set(descriptor_sets[i]).vk_descriptor_set;
     }
@@ -2353,7 +2353,7 @@ void VulkanAdapter::command_buffer_bind_vertex_buffers(GPU::CommandBufferID comm
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_buffers = allocator.array<VkBuffer>(buffers.len);
-    for(usize i = 0; i < buffers.len; i++)
+    for (usize i = 0; i < buffers.len; i++)
     {
         vk_buffers[i] = _get_buffer(buffers[i]).vk_buffer;
     }
@@ -2387,7 +2387,7 @@ void VulkanAdapter::command_buffer_set_viewports(GPU::CommandBufferID command_bu
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_viewports = allocator.array<VkViewport>(viewports.len);
-    for(usize i = 0; i < viewports.len; i++)
+    for (usize i = 0; i < viewports.len; i++)
     {
         vk_viewports[i] =
         {
@@ -2410,7 +2410,7 @@ void VulkanAdapter::command_buffer_set_scissors(GPU::CommandBufferID command_buf
     Mem::Allocator& allocator = acquire_tmp_allocator();
 
     Slice vk_scissors = allocator.array<VkRect2D>(scissors.len);
-    for(usize i = 0; i < scissors.len; i++)
+    for (usize i = 0; i < scissors.len; i++)
     {
         vk_scissors[i] =
         {
@@ -2444,12 +2444,12 @@ void VulkanAdapter::_get_physical_devices()
     vk.vkEnumeratePhysicalDevices(instance, &physical_device_count, vk_physical_devices.ptr());
 
     physical_device_ids = get_allocator().array<GPU::PhysicalDeviceID>(physical_devices.len);
-    for(usize i = 0; i < physical_device_ids.len; i++)
+    for (usize i = 0; i < physical_device_ids.len; i++)
     {
         physical_device_ids[i] = GPU::PhysicalDeviceID(static_cast<u32>(i));
     }
 
-    for(usize device_index = 0; device_index < physical_devices.len; device_index++)
+    for (usize device_index = 0; device_index < physical_devices.len; device_index++)
     {
         PhysicalDevice& physical_device = physical_devices[device_index];
         physical_device.vk_physical_device = vk_physical_devices[device_index];
@@ -2488,7 +2488,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for(LogicalDevic
 {
     VkDriverRenderPassKey render_pass_key = VkDriverRenderPassKey::from_render_pass_begin_info(this, begin_info);
 
-    if(ld.render_pass_cache.has(render_pass_key))
+    if (ld.render_pass_cache.has(render_pass_key))
     {
         return ld.render_pass_cache.get(render_pass_key);
     }
@@ -2499,7 +2499,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for(LogicalDevic
     VkAttachmentDescription2KHR vk_attachment_descriptions[GPU::MaxRenderAttachmentCount + 2] = {};
     u32 vk_attachment_count = static_cast<u32>(begin_info.render_attachments.len) + u32(has_depth);
 
-    for(u32 i = 0; i < begin_info.render_attachments.len; i++)
+    for (u32 i = 0; i < begin_info.render_attachments.len; i++)
     {
         vk_attachment_descriptions[i] =
         {
@@ -2517,7 +2517,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for(LogicalDevic
         };
     }
 
-    if(has_depth)
+    if (has_depth)
     {
         vk_attachment_descriptions[GPU::MaxRenderAttachmentCount] =
         {
@@ -2537,7 +2537,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for(LogicalDevic
 
     VkAttachmentReference2KHR vk_color_attachments[GPU::MaxRenderAttachmentCount] = {};
     VkAttachmentReference2KHR vk_depth_attachment = {};
-    for(u32 i = 0; i < begin_info.render_attachments.len; i++)
+    for (u32 i = 0; i < begin_info.render_attachments.len; i++)
     {
         vk_color_attachments[i] =
         {
@@ -2549,7 +2549,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for(LogicalDevic
         };
     }
 
-    if(has_depth)
+    if (has_depth)
     {
         vk_depth_attachment =
         {
@@ -2606,7 +2606,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for_pipeline(Log
     const GPU::RenderingInfo& pipeline_rendering_info)
 {
     VkDriverRenderPassKey render_pass_key = VkDriverRenderPassKey::from_rendering_info(pipeline_rendering_info);
-    if(ld.render_pass_cache.has(render_pass_key))
+    if (ld.render_pass_cache.has(render_pass_key))
     {
         return ld.render_pass_cache.get(render_pass_key);
     }
@@ -2618,7 +2618,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for_pipeline(Log
     VkAttachmentDescription2KHR vk_attachment_descriptions[GPU::MaxRenderAttachmentCount + 2] = {};
     u32 vk_attachment_count = static_cast<u32>(pipeline_rendering_info.render_attachment_formats.len) + u32(has_depth);
 
-    for(u32 i = 0; i < pipeline_rendering_info.render_attachment_formats.len; i++)
+    for (u32 i = 0; i < pipeline_rendering_info.render_attachment_formats.len; i++)
     {
         vk_attachment_descriptions[i] =
         {
@@ -2638,7 +2638,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for_pipeline(Log
 
     VkAttachmentReference2KHR vk_color_attachments[GPU::MaxRenderAttachmentCount] = {};
     VkAttachmentReference2KHR vk_depth_attachment = {};
-    for(u32 i = 0; i < pipeline_rendering_info.render_attachment_formats.len; i++)
+    for (u32 i = 0; i < pipeline_rendering_info.render_attachment_formats.len; i++)
     {
         vk_color_attachments[i] =
         {
@@ -2650,7 +2650,7 @@ VulkanAdapter::RenderPassCache& VulkanAdapter::_get_render_pass_for_pipeline(Log
         };
     }
 
-    if(has_depth)
+    if (has_depth)
     {
         vk_depth_attachment =
         {
@@ -2708,7 +2708,7 @@ void VulkanAdapter::_get_render_pass_and_framebuffer_for(LogicalDevice& ld, cons
 {
     RenderPassCache& render_pass_cache = _get_render_pass_for(ld, begin_info);
 
-    if(render_pass_cache.vk_framebuffer != VK_NULL_HANDLE)
+    if (render_pass_cache.vk_framebuffer != VK_NULL_HANDLE)
     {
         *vk_render_pass = render_pass_cache.vk_render_pass;
         *vk_framebuffer = render_pass_cache.vk_framebuffer;
@@ -2720,7 +2720,7 @@ void VulkanAdapter::_get_render_pass_and_framebuffer_for(LogicalDevice& ld, cons
     // render attachment and depth + stencil
     VkFramebufferAttachmentImageInfoKHR vk_framebuffer_attachment_image_infos[GPU::MaxRenderAttachmentCount + 2] = {};
     VkFormat view_formats[GPU::MaxRenderAttachmentCount + 2] = {};
-    for(usize i = 0; i < begin_info.render_attachments.len; i++)
+    for (usize i = 0; i < begin_info.render_attachments.len; i++)
     {
         TextureView& tex = _get_texture_view(begin_info.render_attachments[i].texture_view);
         view_formats[i] = VkUtils::_vk_get_texture_format(tex.format);
@@ -2739,7 +2739,7 @@ void VulkanAdapter::_get_render_pass_and_framebuffer_for(LogicalDevice& ld, cons
         };
     }
 
-    if(has_depth)
+    if (has_depth)
     {
         TextureView& tex = _get_texture_view(begin_info.depth_attachment.texture_view);
         view_formats[begin_info.render_attachments.len] = VkUtils::_vk_get_texture_format(tex.format);
@@ -2825,15 +2825,15 @@ GPU::HeapUsage VulkanAdapter::_vk_memory_property_to_heap_usage(VkMemoryProperty
     VkMemoryPropertyFlags gpu_exclusive = VkUtils::_vk_get_memory_properties(GPU::HeapUsage::GPUExclusive);
     VkMemoryPropertyFlags cpu_gpu_coherent = VkUtils::_vk_get_memory_properties(GPU::HeapUsage::CPUGPUCoherent);
 
-    if(Core::HasValue(vk_memory_properties & cpu_exclusive))
+    if (Core::HasValue(vk_memory_properties & cpu_exclusive))
     {
         return GPU::HeapUsage::CPUExclusive;
     }
-    if(Core::HasValue(vk_memory_properties & gpu_exclusive))
+    if (Core::HasValue(vk_memory_properties & gpu_exclusive))
     {
         return GPU::HeapUsage::GPUExclusive;
     }
-    if(Core::HasValue(vk_memory_properties & cpu_gpu_coherent))
+    if (Core::HasValue(vk_memory_properties & cpu_gpu_coherent))
     {
         return GPU::HeapUsage::CPUGPUCoherent;
     }
@@ -2847,16 +2847,16 @@ uint32_t VulkanAdapter::_get_queue_family_for(const Slice<VkQueueFamilyPropertie
 {
     uint32_t best_match_index = Core::MaxValue<uint32_t>;
 
-    for(usize i = 0; i < vk_families.len; i++)
+    for (usize i = 0; i < vk_families.len; i++)
     {
-        if(acquired[i] != 0)
+        if (acquired[i] != 0)
         {
             continue;
         }
 
         bool exact_match = (vk_families[i].queueFamilyProperties.queueFlags & vk_queue_flags) == vk_queue_flags;
         
-        if(exact_match && acquired[i] == 0)
+        if (exact_match && acquired[i] == 0)
         {
             best_match_index = i;
         }
@@ -2869,12 +2869,12 @@ uint32_t VulkanAdapter::_get_queue_family_for_present(VkPhysicalDevice vk_physic
     const Slice<VkQueueFamilyProperties2>& vk_families)
 {
     uint32_t best_match_index = Core::MaxValue<uint32_t>;
-    for(usize i = 0; i < vk_families.len; i++)
+    for (usize i = 0; i < vk_families.len; i++)
     {
         VkBool32 supported = VK_FALSE;
         vk.vkGetPhysicalDeviceSurfaceSupportKHR(vk_physical_device, i, vk_surface, &supported);
 
-        if(supported == VK_TRUE)
+        if (supported == VK_TRUE)
         {
             best_match_index = i;
         }
@@ -2919,7 +2919,7 @@ VkSurfaceCapabilitiesKHR VulkanAdapter::_vk_get_surface_capabilities(VkPhysicalD
 
 VkExtent2D VulkanAdapter::_vk_get_swap_chain_extent(const Vector2U& size, const VkSurfaceCapabilitiesKHR& vk_capabilities)
 {
-    if(vk_capabilities.currentExtent.width != Core::MaxValue<uint32_t>)
+    if (vk_capabilities.currentExtent.width != Core::MaxValue<uint32_t>)
     {
         return vk_capabilities.currentExtent;
     }

@@ -21,7 +21,7 @@ Slice<u8> LinearAllocator::alloc(usize size, usize alignment)
     const usize aligned_sp = Mem::align_up(offset, alignment);
     const usize aligned_offset = aligned_sp - offset;
 
-    if(offset + aligned_size + aligned_offset >= sp.len)
+    if (offset + aligned_size + aligned_offset >= sp.len)
     {
         return {};
     }

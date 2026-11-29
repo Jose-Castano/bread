@@ -98,7 +98,7 @@ struct [[nodiscard]] Array final
         );
         count = 0;
 
-        if(!initial_content.null())
+        if (!initial_content.null())
         {
             Mem::copy(items, initial_content);
             count = initial_content.len;
@@ -259,7 +259,7 @@ struct [[nodiscard]] Array final
     // Private zone
     void _ensure_capacity(const usize required_capacity)
     {
-        if(items.len >= required_capacity)
+        if (items.len >= required_capacity)
         {
             return;
         }
@@ -267,13 +267,13 @@ struct [[nodiscard]] Array final
         usize new_cap = items.len + (items.len / 2);
         new_cap = Math::max(new_cap, required_capacity);
         
-        if(!allocator.realloc(Mem::to_bytes(items), sizeof(Type) * new_cap, alignof(Type)))
+        if (!allocator.realloc(Mem::to_bytes(items), sizeof(Type) * new_cap, alignof(Type)))
         {
             Slice new_items = Mem::from_bytes<Type>(
                 allocator.alloc(sizeof(Type) * new_cap, alignof(Type))
             );
 
-            if(items.ptr())
+            if (items.ptr())
             {
                 Mem::copy(new_items, items);
                 allocator.free(Mem::to_bytes(items));
@@ -290,7 +290,7 @@ struct [[nodiscard]] Array final
     void _destruct_objects()
     requires(Core::Destructible<Type>)
     {
-        for(Type& item : iter())
+        for (Type& item : iter())
         {
             Core::Mem::Destruct(item);
         }

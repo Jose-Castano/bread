@@ -35,7 +35,7 @@ struct [[nodiscard]] Stack
     : allocator(allocator)
     {
         usize initial_capacity = initial_size == 0 ? DefaultCapacity : initial_size;
-        if(initial_size == 0)
+        if (initial_size == 0)
         {
             initial_capacity = Math::max(DefaultCapacity, initial_content.len);
         }
@@ -45,7 +45,7 @@ struct [[nodiscard]] Stack
         );
         sp = 0;
 
-        if(!initial_content.null())
+        if (!initial_content.null())
         {
             Mem::copy(items, initial_content);
             sp = initial_content.len;

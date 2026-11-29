@@ -334,10 +334,10 @@ VkSurfaceKHR Vulkan::create_surface(VulkanAdapter* adapter, VkInstance instance,
         .hwnd = HWND(native_handle),
     };
 
-    if(native_handle == 0)
+    if (native_handle == 0)
     {
         static bool initialized_dummy_class = false;
-        if(!initialized_dummy_class)
+        if (!initialized_dummy_class)
         {
             WNDCLASS wc = {};
             wc.lpfnWndProc = &DefWindowProcA;
@@ -377,7 +377,7 @@ Vulkan::AdditionalExtensionSupport Vulkan::check_device_extensions(Slice<VkExten
     {
         bool finded = _has_extension(vk_device_extensions, ext);
 
-        if(finded)
+        if (finded)
         {
             finded_count++;
         }
@@ -435,9 +435,9 @@ void Vulkan::check_device_features(VkPhysicalDevice physical_device)
 
 bool Vulkan::_has_extension(const Slice<VkExtensionProperties>& vk_device_extensions, const char* ext_name)
 {
-    for(VkExtensionProperties& ext : vk_device_extensions)
+    for (VkExtensionProperties& ext : vk_device_extensions)
     {
-        if(Vulkan::vulkan_string_to_sv(ext.extensionName).equals(Vulkan::vulkan_string_to_sv(ext_name)))
+        if (Vulkan::vulkan_string_to_sv(ext.extensionName).equals(Vulkan::vulkan_string_to_sv(ext_name)))
         {
             return true;
         }
@@ -459,7 +459,7 @@ VkBool32 VKAPI_PTR Vulkan::_vk_debug_utils_callback(
 void* VKAPI_PTR Vulkan::_vk_driver_allocate(void* pUserData, size_t size, size_t alignment,
     [[maybe_unused]] VkSystemAllocationScope allocationScope)
 {
-    if(size == 0)
+    if (size == 0)
     {
         return nullptr;
     }
@@ -476,12 +476,12 @@ void* VKAPI_PTR Vulkan::_vk_driver_allocate(void* pUserData, size_t size, size_t
 void* VKAPI_PTR Vulkan::_vk_driver_reallocate(void* pUserData, void* pOriginal, size_t size, size_t alignment,
     [[maybe_unused]] VkSystemAllocationScope allocationScope)
 {
-    if(pOriginal == nullptr)
+    if (pOriginal == nullptr)
     {
         return _vk_driver_allocate(pUserData, size, alignment, allocationScope);
     }
 
-    if(size == 0)
+    if (size == 0)
     {
         _vk_driver_free(pUserData, pOriginal);
         return nullptr;
@@ -498,7 +498,7 @@ void* VKAPI_PTR Vulkan::_vk_driver_reallocate(void* pUserData, void* pOriginal, 
 
 void VKAPI_PTR Vulkan::_vk_driver_free([[maybe_unused]] void* pUserData, void* pMemory)
 {
-	if(pMemory == nullptr)
+	if (pMemory == nullptr)
 	{
         return;
     }

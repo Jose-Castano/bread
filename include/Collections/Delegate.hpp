@@ -33,7 +33,7 @@ struct Delegate<T(TArgs...)>
 
     ~Delegate()
     {
-        if(reserved.ptr())
+        if ((reserved.ptr())
         {
             allocator.free(reserved);
         }
@@ -59,12 +59,12 @@ struct Delegate<T(TArgs...)>
 
     void _try_reserve(usize size)
     {
-        if(reserved.len >= size)
+        if (reserved.len >= size)
         {
             return;
         }
 
-        if(reserved.len < size && !reserved.null())
+        if (reserved.len < size && !reserved.null())
         {
             allocator.free(reserved);
         }

@@ -27,7 +27,7 @@ using VkFuncGeneric = void(*)();
     (table).name = reinterpret_cast<decltype((table).name)>(vk.vkGetDeviceProcAddr(device, #name)); \
 
 #define VK_DEVICE_TRY_LOAD(table, device, field, name) \
-    if((table).field == nullptr) (table).field = reinterpret_cast<decltype((table).field)>(vk.vkGetDeviceProcAddr(device, #name)); \
+    if ((table).field == nullptr) (table).field = reinterpret_cast<decltype((table).field)>(vk.vkGetDeviceProcAddr(device, #name)); \
 
 #define VK_INSTANCE_REQUIRED_LOAD(instance, name) \
     vk.name = reinterpret_cast<decltype(vk.name)>(vk.vkGetInstanceProcAddr(instance, #name)); \

@@ -18,10 +18,18 @@ namespace Math
 {
 
 template<typename Result, typename T>
-requires(Core::IsInteger<Result> && Core::IsArithmetic<T>)
+requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
 [[nodiscard]] constexpr Result trunc(T value)
 {
     return Result(value);
+}
+
+template<typename T>
+requires(Core::IsFloatingPoint<T>)
+[[nodiscard]] constexpr T frac(T value)
+{
+    i64 t = trunc<i64>(value);
+    return value - T(t);
 }
 
 template<typename T>
@@ -41,6 +49,20 @@ requires(Core::IsArithmetic<T>)
     else
     {
         return T(xi + 1);
+    }
+}
+
+template<typename Result, typename T>
+requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
+[[nodiscard]] constexpr Result round(T value)
+{
+    if (value >= 0)
+    {
+        return floor(value + T(0.5));
+    }
+    else
+    {
+        return ceil(value - T(0.5));
     }
 }
 

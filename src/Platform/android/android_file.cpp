@@ -69,7 +69,7 @@ bool File::exists(Mem::Allocator& allocator, StringView path)
 
     allocator.free(Mem::to_bytes(tmp));
 
-    if(asset)
+    if (asset)
     {
         AAsset_close(asset);
         return true;
@@ -90,14 +90,14 @@ void File::write(const Slice<const u8> bytes)
 {
     DebugAssert(handle != 0, "invalid file handler");
 
-    if(handle == StderrHandle)
+    if (handle == StderrHandle)
     {
         Slice buffer = Slice(StderrBuffer);
         buffer = buffer.add(StderrBufferCounter);
         Mem::copy(buffer, bytes);
         StderrBufferCounter += bytes.len;
     }
-    else if(handle == StdoutHandle)
+    else if (handle == StdoutHandle)
     {
         Slice buffer = Slice(StdoutBuffer);
         buffer = buffer.add(StdoutBufferCounter);
@@ -120,14 +120,14 @@ void File::flush()
 {
     DebugAssert(handle != 0, "invalid file handler");
 
-    if(handle == StderrHandle)
+    if (handle == StderrHandle)
     {
         __android_log_print(ANDROID_LOG_ERROR, "Bread", "%.*s", (int)StderrBufferCounter, reinterpret_cast<char*>(StderrBuffer));
         StderrBufferCounter = 0;
         Slice buffer = Slice(StderrBuffer);
         Mem::set<u8>(buffer, 0);
     }
-    else if(handle == StdoutHandle)
+    else if (handle == StdoutHandle)
     {
         __android_log_print(ANDROID_LOG_INFO, "Bread", "%.*s", (int)StdoutBufferCounter, reinterpret_cast<char*>(StdoutBuffer));
         StdoutBufferCounter = 0;

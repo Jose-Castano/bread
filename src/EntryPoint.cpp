@@ -35,19 +35,19 @@ extern void BreadMain(const Runtime::ProcessInit& process_info);
 void _get_arguments(Collections::Array<Collections::StringView>& arguments, Collections::StringView command_line)
 {
     usize begin = Core::MaxValue<usize>;
-    for(usize i = 0; i < command_line.len; i++)
+    for (usize i = 0; i < command_line.len; i++)
     {
         char c = command_line[i];
-        if(c == ' ' && begin == Core::MaxValue<usize>)
+        if (c == ' ' && begin == Core::MaxValue<usize>)
         {
             continue;
         }
-        else if(c == ' ' && begin != Core::MaxValue<usize>)
+        else if (c == ' ' && begin != Core::MaxValue<usize>)
         {
             (void)arguments.emplace(command_line.add(begin).slice(i - begin));
             begin = Core::MaxValue<usize>;
         }
-        else if(c != ' ' && begin == Core::MaxValue<usize>)
+        else if (c != ' ' && begin == Core::MaxValue<usize>)
         {
             begin = i;
         }

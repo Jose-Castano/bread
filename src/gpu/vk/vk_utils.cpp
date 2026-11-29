@@ -282,23 +282,23 @@ VkBufferUsageFlags VkUtils::_vk_get_buffer_usage(GPU::BufferUsage buffer_usage)
 {
     VkBufferUsageFlags vk_flags = 0;
 
-    if(Core::HasValue(buffer_usage & GPU::BufferUsage::VertexBuffer))
+    if (Core::HasValue(buffer_usage & GPU::BufferUsage::VertexBuffer))
     {
         vk_flags |= VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
     }
-    if(Core::HasValue(buffer_usage & GPU::BufferUsage::IndexBuffer))
+    if (Core::HasValue(buffer_usage & GPU::BufferUsage::IndexBuffer))
     {
         vk_flags |= VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
     }
-    if(Core::HasValue(buffer_usage & GPU::BufferUsage::UniformBuffer))
+    if (Core::HasValue(buffer_usage & GPU::BufferUsage::UniformBuffer))
     {
         vk_flags |= VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT;
     }
-    if(Core::HasValue(buffer_usage & GPU::BufferUsage::TransferSource))
+    if (Core::HasValue(buffer_usage & GPU::BufferUsage::TransferSource))
     {
         vk_flags |= VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
     }
-    if(Core::HasValue(buffer_usage & GPU::BufferUsage::TransferDestination))
+    if (Core::HasValue(buffer_usage & GPU::BufferUsage::TransferDestination))
     {
         vk_flags |= VK_BUFFER_USAGE_TRANSFER_DST_BIT;
     }
@@ -349,23 +349,23 @@ VkImageTiling VkUtils::_vk_get_tiling(GPU::TextureTiling texture_tiling)
 VkImageUsageFlags VkUtils::_vk_get_texture_usage(GPU::TextureUsage texture_usage)
 {
     VkImageUsageFlags flags = 0;
-    if(Core::HasValue(texture_usage & GPU::TextureUsage::TransferSource))
+    if (Core::HasValue(texture_usage & GPU::TextureUsage::TransferSource))
     {
         flags |= VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
     }
-    if(Core::HasValue(texture_usage & GPU::TextureUsage::TransferDestination))
+    if (Core::HasValue(texture_usage & GPU::TextureUsage::TransferDestination))
     {
         flags |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     }
-    if(Core::HasValue(texture_usage & GPU::TextureUsage::Sampled))
+    if (Core::HasValue(texture_usage & GPU::TextureUsage::Sampled))
     {
         flags |= VK_IMAGE_USAGE_SAMPLED_BIT;
     }
-    if(Core::HasValue(texture_usage & GPU::TextureUsage::Storage))
+    if (Core::HasValue(texture_usage & GPU::TextureUsage::Storage))
     {
         flags |= VK_IMAGE_USAGE_STORAGE_BIT;
     }
-    if(Core::HasValue(texture_usage & GPU::TextureUsage::RenderOutput))
+    if (Core::HasValue(texture_usage & GPU::TextureUsage::RenderOutput))
     {
         flags |= VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
     }
@@ -382,11 +382,11 @@ VkPipelineStageFlags VkUtils::_vk_get_pipeline_stages(GPU::PipelineStages stages
 {
     VkPipelineStageFlags vk_flags = 0;
 
-    if(Core::HasValue(stages & GPU::PipelineStages::Begin))
+    if (Core::HasValue(stages & GPU::PipelineStages::Begin))
     {
         vk_flags |= VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
     }
-    if(Core::HasValue(stages & GPU::PipelineStages::VertexInput))
+    if (Core::HasValue(stages & GPU::PipelineStages::VertexInput))
     {
         vk_flags |= VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
     }
@@ -410,7 +410,7 @@ VkPipelineStageFlags VkUtils::_vk_get_pipeline_stages(GPU::PipelineStages stages
     {
         vk_flags |= VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
     }
-    if(Core::HasValue(stages & GPU::PipelineStages::RenderOutput))
+    if (Core::HasValue(stages & GPU::PipelineStages::RenderOutput))
     {
         vk_flags |= VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
     }
@@ -418,7 +418,7 @@ VkPipelineStageFlags VkUtils::_vk_get_pipeline_stages(GPU::PipelineStages stages
     {
         vk_flags |= VK_PIPELINE_STAGE_TRANSFER_BIT;
     }
-    if(Core::HasValue(stages & GPU::PipelineStages::End))
+    if (Core::HasValue(stages & GPU::PipelineStages::End))
     {
         vk_flags |= VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
     }
@@ -487,12 +487,12 @@ VkShaderStageFlags VkUtils::_vk_get_shader_stage(GPU::ShaderStage shader_stage)
 {
     VkShaderStageFlags vk_flags = 0;
     
-    if(Core::HasValue(shader_stage & GPU::ShaderStage::Vertex))
+    if (Core::HasValue(shader_stage & GPU::ShaderStage::Vertex))
     {
         vk_flags |= VK_SHADER_STAGE_VERTEX_BIT;
     }
 
-    if(Core::HasValue(shader_stage & GPU::ShaderStage::Fragment))
+    if (Core::HasValue(shader_stage & GPU::ShaderStage::Fragment))
     {
         vk_flags |= VK_SHADER_STAGE_FRAGMENT_BIT;
     }
@@ -554,22 +554,22 @@ VkColorComponentFlags VkUtils::_vk_get_color_component_flags(GPU::ColorComponent
 {
     VkColorComponentFlags vk_flags = 0;
     
-    if(Core::HasValue(color_components & GPU::ColorComponentFlags::R))
+    if (Core::HasValue(color_components & GPU::ColorComponentFlags::R))
     {
         vk_flags |= VK_COLOR_COMPONENT_R_BIT;
     }
 
-    if(Core::HasValue(color_components & GPU::ColorComponentFlags::G))
+    if (Core::HasValue(color_components & GPU::ColorComponentFlags::G))
     {
         vk_flags |= VK_COLOR_COMPONENT_G_BIT;
     }
 
-    if(Core::HasValue(color_components & GPU::ColorComponentFlags::B))
+    if (Core::HasValue(color_components & GPU::ColorComponentFlags::B))
     {
         vk_flags |= VK_COLOR_COMPONENT_B_BIT;
     }
 
-    if(Core::HasValue(color_components & GPU::ColorComponentFlags::A))
+    if (Core::HasValue(color_components & GPU::ColorComponentFlags::A))
     {
         vk_flags |= VK_COLOR_COMPONENT_A_BIT;
     }

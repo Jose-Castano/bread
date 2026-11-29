@@ -77,15 +77,15 @@ struct [[nodiscard]] BaseHashMap
     
     ~BaseHashMap()
     {
-        if(entries.ptr() == nullptr)
+        if (entries.ptr() == nullptr)
         {
             return;
         }
 
         _destruct_objects();
-        for(MapEntry* entry : entries)
+        for (MapEntry* entry : entries)
         {
-            if(entry != nullptr)
+            if (entry != nullptr)
             {
                 allocator.free(Mem::to_bytes(Slice(entry, 1)));
             }
@@ -98,14 +98,14 @@ struct [[nodiscard]] BaseHashMap
 
     void resize(usize new_size)
     {
-        if(entries.len == 0)
+        if (entries.len == 0)
         {
             new_size = new_size > 0 ? new_size : DefaultCapacity;
             entries = allocator.array<MapEntry*>(new_size);
             return;
         }
 
-        if(entries.len >= new_size)
+        if (entries.len >= new_size)
         {
             return;
         }
@@ -218,9 +218,9 @@ struct [[nodiscard]] BaseHashMap
         u64 index = hash & (entries.len - 1);
         usize dist = 0;
 
-        while(true)
+        while (true)
         {
-            if(dist >= entries.len)
+            if (dist >= entries.len)
             {
                 return false;
             }
@@ -259,9 +259,9 @@ struct [[nodiscard]] BaseHashMap
         }
 
         usize index = hash & (entries.len - 1);
-        while(true)
+        while (true)
         {
-            if(entries[index] == nullptr)
+            if (entries[index] == nullptr)
             {
                 MapEntry* entry = Mem::from_bytes<MapEntry>(
                     allocator.alloc(sizeof(MapEntry), alignof(MapEntry))
@@ -269,7 +269,7 @@ struct [[nodiscard]] BaseHashMap
                 Core::Mem::Placement(*entry, allocator, hash, Core::Tuple(key), Core::Tuple(value));
 
                 entries[index] = entry;
-                if(first == nullptr)
+                if (first == nullptr)
                 {
                     first = entry;
                     last = entry;
@@ -285,7 +285,7 @@ struct [[nodiscard]] BaseHashMap
                 return entry;
             }
             
-            if(entries[index]->hashvalue() == InvalidHash)
+            if (entries[index]->hashvalue() == InvalidHash)
             {
                 MapEntry* entry = entries[index];
                 Core::Mem::Placement(*entry, allocator, hash, Core::Tuple(key), Core::Tuple(value));
@@ -330,9 +330,9 @@ struct [[nodiscard]] BaseHashMap
         }
 
         usize index = hash & (entries.len - 1);
-        while(true)
+        while (true)
         {
-            if(entries[index] == nullptr)
+            if (entries[index] == nullptr)
             {
                 MapEntry* entry = Mem::from_bytes<MapEntry>(
                     allocator.alloc(sizeof(MapEntry), alignof(MapEntry))
@@ -341,7 +341,7 @@ struct [[nodiscard]] BaseHashMap
                     Core::Tuple<TArgs...>(Core::Forward<TArgs>(args)...));
 
                 entries[index] = entry;
-                if(first == nullptr)
+                if (first == nullptr)
                 {
                     first = entry;
                     last = entry;
@@ -357,7 +357,7 @@ struct [[nodiscard]] BaseHashMap
                 return entry;
             }
             
-            if(entries[index]->hashvalue() == InvalidHash)
+            if (entries[index]->hashvalue() == InvalidHash)
             {
                 MapEntry* entry = entries[index];
                 Core::Mem::Placement(*entry, allocator, hash, Core::Tuple(key),
@@ -385,9 +385,9 @@ struct [[nodiscard]] BaseHashMap
 
     void _destruct_objects()
     {
-        for(Iterator it = iter().begin(); it != it.end(); ++it)
+        for (Iterator it = iter().begin(); it != it.end(); ++it)
         {
-            if(it.entry->hashvalue() != InvalidHash)
+            if (it.entry->hashvalue() != InvalidHash)
             {
                 Core::Mem::Destruct(*it.entry);
             }

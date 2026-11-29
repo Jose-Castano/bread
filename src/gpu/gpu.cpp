@@ -24,7 +24,7 @@ void GPU::shutdown()
 {
 	// TODO: Move this out
 	// Only the thread who calls GPU::initialize owns the memory of current_adapter.
-	if(adapter_allocator_owner != nullptr)
+	if (adapter_allocator_owner != nullptr)
 	{
 		Core::Mem::Destruct(*current_adapter);
 		adapter_allocator_owner->free(Slice(reinterpret_cast<u8*>(current_adapter), 1));
@@ -140,7 +140,7 @@ bool GPU::fence_get_state(FenceID fence)
 void GPU::fence_reset(Slice<FenceID> fences)
 {
     GPUValidationCheck(fences.len == 0, "at least one fence is expected");
-	for([[maybe_unused]] FenceID fence : fences)
+	for ([[maybe_unused]] FenceID fence : fences)
 	{
 		GPUValidationCheck(fence.is_valid() == false, "invalid fence");
 	}
@@ -150,7 +150,7 @@ void GPU::fence_reset(Slice<FenceID> fences)
 void GPU::fence_wait_for(Slice<FenceID> fences, bool wait_for_all, u64 timeout)
 {
     GPUValidationCheck(fences.len == 0, "at least one fence is expected");
-	for([[maybe_unused]] FenceID fence : fences)
+	for ([[maybe_unused]] FenceID fence : fences)
 	{
 		GPUValidationCheck(fence.is_valid() == false, "invalid fence");
 	}
@@ -376,7 +376,7 @@ void GPU::descriptor_set_allocate(DeviceID device, const DescriptorSetAllocateIn
 	GPUValidationCheck(device.is_valid() == false, "invalid device");
     GPUValidationCheck(ci.pool.is_valid() == false, "invalid descriptor pool");
     GPUValidationCheck(ci.set_layouts.len == 0, "invalid set layout count, at least one is expected");
-	for(usize i = 0; i < ci.set_layouts.len; i++)
+	for (usize i = 0; i < ci.set_layouts.len; i++)
 	{
     	GPUValidationCheck(ci.set_layouts[i].is_valid() == false, "invalid descriptor set layout");
 	}
@@ -388,7 +388,7 @@ void GPU::descriptor_set_free(DescriptorPoolID descriptor_pool, const Slice<cons
 {
     GPUValidationCheck(descriptor_pool.is_valid() == false, "invalid descriptor pool");
     GPUValidationCheck(descriptor_sets.len == 0, "invalid descriptor set count, at least one is expected");
-	for(usize i = 0; i < descriptor_sets.len; i++)
+	for (usize i = 0; i < descriptor_sets.len; i++)
 	{
     	GPUValidationCheck(descriptor_sets[i].is_valid() == false, "invalid descriptor set");
 	}
@@ -399,7 +399,7 @@ void GPU::descriptor_set_free(DescriptorPoolID descriptor_pool, const Slice<cons
 void GPU::descriptor_set_update_descriptors(DeviceID device, const UpdateDescriptorInfo& update_info)
 {
     GPUValidationCheck(device.is_valid() == false, "invalid device");
-	for(usize write_index = 0; write_index < update_info.write_infos.len; write_index++)
+	for (usize write_index = 0; write_index < update_info.write_infos.len; write_index++)
 	{
 		[[maybe_unused]] const WriteDescriptorInfo& write_info = update_info.write_infos[write_index];
     	GPUValidationCheck(write_info.descriptor_set.is_valid() == false, "invalid descriptor set");
@@ -422,7 +422,7 @@ GPU::PipelineLayoutID GPU::pipeline_layout_create(DeviceID device, const Pipelin
 {
 	GPUValidationCheck(device.is_valid() == false, "invalid device");
 
-	for([[maybe_unused]] const ConstantBlock& cb : ci.constant_blocks)
+	for ([[maybe_unused]] const ConstantBlock& cb : ci.constant_blocks)
 	{
 		GPUValidationCheck(cb.size > MaxConstantBlockSize, "a constant block size must be less than or equal to 128 bytes");
     	GPUValidationCheck(

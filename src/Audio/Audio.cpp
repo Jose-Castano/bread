@@ -36,7 +36,7 @@ void Audio::shutdown()
 {
 	// TODO: Move this out
 	// Only the thread who calls Audio::initialize owns the memory of current_adapter.
-	if(adapter_allocator_owner != nullptr)
+	if (adapter_allocator_owner != nullptr)
 	{
 		Core::Mem::Destruct(*current_adapter);
 		adapter_allocator_owner->free(Slice(reinterpret_cast<u8*>(current_adapter), 1));

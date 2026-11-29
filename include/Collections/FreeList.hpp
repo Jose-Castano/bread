@@ -56,13 +56,13 @@ struct [[nodiscard]] FreeList
 
     [[nodiscard]] SlotID add(const T& item)
     {
-        if(last_free_element != InvalidSlot)
+        if (last_free_element != InvalidSlot)
         {
             SlotID id = last_free_element;
             SlotID* last_element = reinterpret_cast<SlotID*>(
                 &_get_element_at(last_free_element.integer())
             );
-            if(last_element[0] != InvalidSlot)
+            if (last_element[0] != InvalidSlot)
             {
                 last_free_element = last_element[0];
             }
@@ -84,13 +84,13 @@ struct [[nodiscard]] FreeList
     template<typename... TArgs>
     [[nodiscard]] SlotID emplace(TArgs&&... args)
     {
-        if(last_free_element != InvalidSlot)
+        if (last_free_element != InvalidSlot)
         {
             SlotID id = last_free_element;
             SlotID* last_element = reinterpret_cast<SlotID*>(
                 &_get_element_at(last_free_element.integer())
             );
-            if(last_element[0] != InvalidSlot)
+            if (last_element[0] != InvalidSlot)
             {
                 last_free_element = last_element[0];
             }
@@ -122,7 +122,7 @@ struct [[nodiscard]] FreeList
         T& item = get(slot);
         Core::Mem::Destruct(item);
 
-        if(last_free_element == InvalidSlot)
+        if (last_free_element == InvalidSlot)
         {
             last_free_element = slot;
             SlotID* last_element = reinterpret_cast<SlotID*>(&_get_element_at(last_free_element.integer()));
@@ -131,7 +131,7 @@ struct [[nodiscard]] FreeList
         }
 
         SlotID* last_element = reinterpret_cast<SlotID*>(&_get_element_at(last_free_element.integer()));
-        if(last_element[0] != InvalidSlot)
+        if (last_element[0] != InvalidSlot)
         {
             SlotID* free_element = reinterpret_cast<SlotID*>(&_get_element_at(slot.integer()));
             free_element[0] = last_free_element;

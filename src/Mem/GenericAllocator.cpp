@@ -29,7 +29,7 @@ GenericAllocator::GenericAllocator()
 GenericAllocator::~GenericAllocator()
 {
     usize accumulator = 0;
-    for(usize i = 0; i < page_count; i++)
+    for (usize i = 0; i < page_count; i++)
     {
         Page& page = allocated_pages[i];
         accumulator += page.bytes.len;
@@ -38,18 +38,18 @@ GenericAllocator::~GenericAllocator()
     Log::debug("[Memory]: Allocated pages {}, total memory usage of {} MiB",
         page_count, f32(accumulator) / Core::MiB(1));
   
-    for(usize i = 0; i < page_count; i++)
+    for (usize i = 0; i < page_count; i++)
     {
         Page& page = allocated_pages[i];
 #if defined(DEBUG)
-        if(page.first_header != nullptr)
+        if (page.first_header != nullptr)
         {
             _check_integrity(page.first_header);
         }
 
         Header* header = page.first_header;
         usize header_count = 0;
-        while(header != nullptr)
+        while (header != nullptr)
         {
             header_count++;
             DebugAssert((header->tags & Allocated) == 0, "forget to call free.");
@@ -61,7 +61,7 @@ GenericAllocator::~GenericAllocator()
         internal_allocator.free(page.bytes);
     }
     
-    if(!allocated_pages.null())
+    if (!allocated_pages.null())
     {
         internal_allocator.free(Mem::to_bytes(allocated_pages));
     }
@@ -73,17 +73,17 @@ Slice<u8> GenericAllocator::alloc(usize size, usize alignment)
 {
     DebugAssert(alignment == 1 || alignment == Mem::align_up<usize>(alignment, 2), "alignment must be a power of 2 or 1");
 
-    if(allocated_pages.null())
+    if (allocated_pages.null())
     {
         page_count = 0;
         allocated_pages = Mem::from_bytes<Page>(internal_allocator.alloc(sizeof(Page) * DefaultPageListSize, alignof(Page)));
     }
-    else if(page_count >= allocated_pages.len)
+    else if (page_count >= allocated_pages.len)
     {
         FailOn(allocated_pages.len >= MaxPageCount, "allocator reaches its limit!");
         
         usize new_size = allocated_pages.len + (allocated_pages.len / 2);
-        if(internal_allocator.realloc(Mem::to_bytes(allocated_pages), sizeof(Page) * new_size, alignof(Page)))
+        if (internal_allocator.realloc(Mem::to_bytes(allocated_pages), sizeof(Page) * new_size, alignof(Page)))
         {
             allocated_pages.len = new_size;
         }
@@ -99,7 +99,7 @@ Slice<u8> GenericAllocator::alloc(usize size, usize alignment)
     const usize aligned_size = Mem::align_up(size, alignment);
 
     Header* allocated_mem_header = _search_for_available_space(aligned_size, alignment);
-    if(allocated_mem_header != nullptr)
+    if (allocated_mem_header != nullptr)
     {
         // allocated_mem = aligned_base - sizeof(Header)
         u8* base = reinterpret_cast<u8*>(usize(allocated_mem_header) + sizeof(Header));
@@ -139,7 +139,7 @@ Slice<u8> GenericAllocator::alloc(usize size, usize alignment)
 
     // Trying to dividing the memory if the requested memory is too low
     usize unused_size = allocation_header->len - aligned_size;
-    if(unused_size >= MinimumValidRemain)
+    if (unused_size >= MinimumValidRemain)
     {
         // Creating new header
         Header* fill_header = reinterpret_cast<Header*>(aligned_mem + aligned_size);
@@ -189,7 +189,7 @@ Slice<u8> GenericAllocator::remap(const Slice<u8>& ptr, usize new_size, usize al
     Header* header = get_header(ptr);
     DebugAssert(header->tags & Allocated, "the given block is already free.");
 
-    if(Mem::align_up(new_size, alignment) <= header->len)
+    if (Mem::align_up(new_size, alignment) <= header->len)
     {
         return ptr;
     }
@@ -210,7 +210,7 @@ void GenericAllocator::free(const Slice<u8>& ptr)
     header->tags = HeaderTags();
 
     // TODO: Investigate page corruption.
-    while(header != nullptr && header->prev != nullptr
+    while (header != nullptr && header->prev != nullptr
         && header->prev->tags == 0)
     {
         header->prev->len += header->len + sizeof(Header);
@@ -222,13 +222,13 @@ void GenericAllocator::free(const Slice<u8>& ptr)
         header = header->prev;
     }
 
-    while(header != nullptr && header->next != nullptr
+    while (header != nullptr && header->next != nullptr
         && header->next->tags == 0)
     {
         header->len += header->next->len + sizeof(Header);
         header->next = header->next->next;
 
-        if(header->next != nullptr)
+        if (header->next != nullptr)
         {
             header->next->prev = header;
         }
@@ -239,15 +239,15 @@ void GenericAllocator::free(const Slice<u8>& ptr)
 
 GenericAllocator::Header* GenericAllocator::_search_for_available_space(usize aligned_size, usize alignment)
 {
-    for(usize i = 0; i < page_count; i++)
+    for (usize i = 0; i < page_count; i++)
     {
         Page& page = allocated_pages[i];
-        if(page.first_header == nullptr)
+        if (page.first_header == nullptr)
         {
             continue;
         }
 
-        if(Header* header = _search_for_space_in_page(page, aligned_size, alignment))
+        if (Header* header = _search_for_space_in_page(page, aligned_size, alignment))
         {
             return header;
         }
@@ -259,7 +259,7 @@ GenericAllocator::Header* GenericAllocator::_search_for_available_space(usize al
 GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page, usize aligned_size, usize alignment)
 {
     Header* allocated_mem = page.first_header;
-    while(allocated_mem != nullptr)
+    while (allocated_mem != nullptr)
     {
         if (Core::HasValue(allocated_mem->tags & Allocated))
         {
@@ -267,7 +267,7 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
             continue;
         }
 
-        if(allocated_mem->len < aligned_size)
+        if (allocated_mem->len < aligned_size)
         {
             allocated_mem = allocated_mem->next;
             continue;
@@ -277,39 +277,39 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
         u8* aligned_mem = reinterpret_cast<u8*>(Mem::align_up<usize>(usize(base), alignment));
         isize offset = aligned_mem - base;
 
-        if(offset < 0)
+        if (offset < 0)
         {
             allocated_mem = allocated_mem->next;
             continue;
         }
 
-        if(offset > 0 && allocated_mem->len < aligned_size + offset)
+        if (offset > 0 && allocated_mem->len < aligned_size + offset)
         {
             allocated_mem = allocated_mem->next;
             continue;
         }
 
         // We can align at the beginning
-        if(offset > 0 && page.first_header == allocated_mem)
+        if (offset > 0 && page.first_header == allocated_mem)
         {
             allocated_mem = allocated_mem->next;
             continue;
         }
 
-        if(offset == 0)
+        if (offset == 0)
         {
             allocated_mem->index = index++;
             allocated_mem->tags |= Allocated;
             _check_integrity(allocated_mem);
 
             isize remain = allocated_mem->len - aligned_size;
-            if(remain > 0)
+            if (remain > 0)
             {
                 u8* remain_base = reinterpret_cast<u8*>(Mem::align_up<usize>(usize(aligned_mem + aligned_size), alignof(Header)));
                 usize padding = usize(remain_base - (aligned_mem + aligned_size));
                 isize remain_total = allocated_mem->len - aligned_size - padding;
 
-                if(remain_total > 0 && usize(remain_total) >= MinimumValidRemain)
+                if (remain_total > 0 && usize(remain_total) >= MinimumValidRemain)
                 {
                     Header* remain_header = reinterpret_cast<Header*>(remain_base);
                     remain_header->len = remain_total - sizeof(Header);
@@ -319,7 +319,7 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
                     remain_header->prev = allocated_mem;
                     remain_header->next = allocated_mem->next;
 
-                    if(allocated_mem->next != nullptr)
+                    if (allocated_mem->next != nullptr)
                     {
                         allocated_mem->next->prev = remain_header;
                     }
@@ -338,7 +338,7 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
         Header* next_header = allocated_mem->next;
         Header old_header = *allocated_mem;
 
-        //if(prev_header->tags & Allocated)
+        //if (prev_header->tags & Allocated)
         //{
         //    allocated_mem = allocated_mem->next;
         //    continue;
@@ -356,19 +356,19 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
 
         prev_header->len += expand_size;
         prev_header->next = new_header;
-        if(next_header != nullptr)
+        if (next_header != nullptr)
         {
             next_header->prev = new_header;
         }
 
         isize remain = new_header->len - aligned_size;
-        if(remain > 0)
+        if (remain > 0)
         {
             u8* remain_base = reinterpret_cast<u8*>(Mem::align_up<usize>(usize(aligned_mem + aligned_size), alignof(Header)));
             usize padding = usize(remain_base - (aligned_mem + aligned_size));
             isize remain_total = new_header->len - aligned_size - padding;
 
-            if(remain_total > 0 && usize(remain_total) >= MinimumValidRemain)
+            if (remain_total > 0 && usize(remain_total) >= MinimumValidRemain)
             {
                 Header* remain_header = reinterpret_cast<Header*>(remain_base);
                 remain_header->len = remain_total - sizeof(Header);
@@ -378,7 +378,7 @@ GenericAllocator::Header* GenericAllocator::_search_for_space_in_page(Page& page
                 remain_header->prev = new_header;
                 remain_header->next = new_header->next;
 
-                if(new_header->next != nullptr)
+                if (new_header->next != nullptr)
                 {
                     new_header->next->prev = remain_header;
                 }
@@ -416,7 +416,7 @@ void GenericAllocator::_check_integrity(Header* header)
         page_header = page_header->next;
     }
 
-    if(page_size_accumulator != page.bytes.len)
+    if (page_size_accumulator != page.bytes.len)
     {
         Log::debug("Allocation index: {}", index);
         Log::debug("Page({}) with size {} was corrupted, page_size_accumulator was {}", page.bytes.ptr(), page.bytes.len, page_size_accumulator);

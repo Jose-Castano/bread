@@ -148,7 +148,7 @@ union [[nodiscard]] Vector3T
     constexpr void normalize()
     {
         const T len = length();
-        if(len)
+        if (len)
         {
             x /= len;
             y /= len;

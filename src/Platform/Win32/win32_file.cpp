@@ -7,7 +7,7 @@
 
 static bool _is_internal_file_handle(MemoryAddress handle)
 {
-	if(handle == reinterpret_cast<MemoryAddress>(GetStdHandle(STD_ERROR_HANDLE))
+	if (handle == reinterpret_cast<MemoryAddress>(GetStdHandle(STD_ERROR_HANDLE))
 		|| handle == reinterpret_cast<MemoryAddress>(GetStdHandle(STD_OUTPUT_HANDLE))
 		|| handle == reinterpret_cast<MemoryAddress>(GetStdHandle(STD_INPUT_HANDLE)))
 	{
@@ -25,7 +25,7 @@ static_assert(sizeof(File) == sizeof(HANDLE));
 File& File::get_stderr()
 {
 	static HANDLE handle = 0;
-	if(handle == 0)
+	if (handle == 0)
 	{
 		handle = GetStdHandle(STD_ERROR_HANDLE);
 	}
@@ -35,7 +35,7 @@ File& File::get_stderr()
 File& File::get_stdout()
 {
 	static HANDLE handle = 0;
-	if(handle == 0)
+	if (handle == 0)
 	{
 		handle = GetStdHandle(STD_OUTPUT_HANDLE);
 	}
@@ -45,7 +45,7 @@ File& File::get_stdout()
 File& File::get_stdin()
 {
 	static HANDLE handle = 0;
-	if(handle == 0)
+	if (handle == 0)
 	{
 		handle = GetStdHandle(STD_INPUT_HANDLE);
 	}
@@ -99,17 +99,17 @@ File::File(Mem::Allocator& allocator, Collections::StringView path, OpenMode mod
 	Mem::copy(tmp, path);
 	UINT access = 0;
 
-	if(Core::HasValue(mode & File::OpenMode::Read))
+	if (Core::HasValue(mode & File::OpenMode::Read))
 	{
 		access |= GENERIC_READ;
 	}
-	if(Core::HasValue(mode & File::OpenMode::Write))
+	if (Core::HasValue(mode & File::OpenMode::Write))
 	{
 		access |= GENERIC_WRITE;
 	}
 
 	UINT open_or_create = 0;
-	if(Core::HasValue(mode & File::OpenMode::Create))
+	if (Core::HasValue(mode & File::OpenMode::Create))
 	{
 		open_or_create |= CREATE_ALWAYS;
 	}
@@ -129,7 +129,7 @@ File::File(Mem::Allocator& allocator, Collections::StringView path, OpenMode mod
 
 File::~File()
 {
-	if(handle == 0 || _is_internal_file_handle(handle))
+	if (handle == 0 || _is_internal_file_handle(handle))
 	{
 		return;
 	}

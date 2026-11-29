@@ -14,8 +14,8 @@ set(BREAD_PATCH 0)
 set(CMAKE_PROJECT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Configurating output directories
-if(DEFINED BREAD_ANDROID)
-    if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
+if (DEFINED BREAD_ANDROID)
+    if (${CMAKE_BUILD_TYPE} STREQUAL "Debug")
         set(BREAD_BUILD_TYPE "debugbuild")
     elseif(${CMAKE_BUILD_TYPE} STREQUAL "RelWithDebInfo")
         set(BREAD_BUILD_TYPE "releasebuild")
@@ -38,16 +38,16 @@ set(BREAD_EXE_BUILD_OPTIONS "")
 set(BREAD_DEBUG_DEFINITIONS "-DDEBUG -DBREAD_SHOW_DEBUG_INFO -DBREAD_ENABLE_DEBUG_OPTIONS")
 
 # Detecting target arch
-if(DEFINED BREAD_ANDROID)
+if (DEFINED BREAD_ANDROID)
     string(FIND "${ANDROID_ABI}" "arm64-v8a" IS_ARM)
-    if("${IS_ARM}" STREQUAL "-1")
+    if ("${IS_ARM}" STREQUAL "-1")
         set(BREAD_TARGET_ARCH ${BREAD_TARGET_ARCH} "X64")
     else()
         set(BREAD_TARGET_ARCH ${BREAD_TARGET_ARCH} "ARM64")
     endif()
 endif()
 
-if("${BREAD_TARGET_ARCH}" STREQUAL "X64")
+if ("${BREAD_TARGET_ARCH}" STREQUAL "X64")
     set(BREAD_BUILD_DEFINITIONS ${BREAD_BUILD_DEFINITIONS} "BREAD_ENABLE_INTRISICS" "BREAD_X64")
 elseif("${BREAD_TARGET_ARCH}" STREQUAL "ARM64")
     set(BREAD_BUILD_DEFINITIONS ${BREAD_BUILD_DEFINITIONS} "BREAD_ENABLE_INTRISICS" "BREAD_ARM64")
@@ -57,7 +57,7 @@ endif()
 # Some warnings needs to be treated as error because we eliminated the compiler runtime,
 # so now is more easy to create bugs.
 # NOTE: Clang only
-if("${BREAD_TARGET_ARCH}" STREQUAL "X64")
+if ("${BREAD_TARGET_ARCH}" STREQUAL "X64")
     set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS} "-msse4.1")
 endif()
 set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS}
@@ -65,7 +65,7 @@ set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS}
     "-Wno-language-extension-token" "-Wno-gnu-anonymous-struct" "-Wno-error=gnu-anonymous-struct"
     "-Wuninitialized" "-Wconditional-uninitialized" "-Wno-strict-prototypes"
 )
-if(BREAD_BUILD_TYPE STREQUAL "debugbuild")
+if (BREAD_BUILD_TYPE STREQUAL "debugbuild")
     set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS}
         "-fsanitize-trap=all"
     )
@@ -73,7 +73,7 @@ if(BREAD_BUILD_TYPE STREQUAL "debugbuild")
         "-fsanitize-trap=all"
     )
 endif()
-if(NOT ANDROID)
+if (NOT ANDROID)
     set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS}
         "-fuse-ld=lld-link" "-flto"
     )
@@ -83,7 +83,7 @@ endif()
 set(BREAD_BUILD_DEFINITIONS ${BREAD_BUILD_DEFINITIONS} "-DBREAD_CLANG")
 
 # Build type
-if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
+if (${CMAKE_BUILD_TYPE} STREQUAL "Debug")
     set(BREAD_BUILD_DEFINITIONS ${BREAD_BUILD_DEFINITIONS} ${BREAD_DEBUG_DEFINITIONS})
 elseif(${CMAKE_BUILD_TYPE} STREQUAL "Release")
     set(BREAD_COMPILE_OPTIONS ${BREAD_COMPILE_OPTIONS} "-O3" "-ffast-math")
@@ -94,7 +94,7 @@ elseif(${CMAKE_BUILD_TYPE} STREQUAL "RelWithDebInfo")
 endif()
 
 # Configuration per platform
-if(ANDROID)
+if (ANDROID)
     set(CMAKE_ANDROID_STL_TYPE "c++_static")
     set(CMAKE_SHARED_LINKER_FLAGS
         "${CMAKE_SHARED_LINKER_FLAGS} -u ANativeActivity_onCreate"
@@ -120,7 +120,7 @@ function(bread_project)
         ${ARGN}
     )
 
-    if(ANDROID)
+    if (ANDROID)
         add_library(${PROJECT_NAME} SHARED ${PROJECT_SOURCES})
     elseif(WIN32)
         add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
@@ -155,7 +155,7 @@ function(bread_package)
 
     add_library(${PACKAGE_NAME} STATIC ${PACKAGE_SOURCES})
 
-    if("${PACKAGE_ASSETS}" STREQUAL "")
+    if ("${PACKAGE_ASSETS}" STREQUAL "")
         set(PACKAGE_ASSETS ${CMAKE_SOURCE_DIR}/assets)
     elseif(NOT IS_ABSOLUTE "${PACKAGE_ASSETS}")
         set(PACKAGE_ASSETS ${CMAKE_SOURCE_DIR}/${PACKAGE_ASSETS})

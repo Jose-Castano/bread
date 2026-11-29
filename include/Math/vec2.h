@@ -175,15 +175,15 @@ union [[nodiscard]] Vector2T
 
     constexpr Vector2T normalized() const
     {
-        if(x == 0 && y == 0)
+        if (x == 0 && y == 0)
         {
             return Vector2T(0);
         }
-        if(x == 0)
+        if (x == 0)
         {
             return Vector2T(0, y / Math::abs(y));
         }
-        if(y == 0)
+        if (y == 0)
         {
             return Vector2T(x / Math::abs(x), 0);
         }
@@ -199,7 +199,7 @@ union [[nodiscard]] Vector2T
 #endif
         Vector2T v = *this;
         const Type len = length();
-        if(len)
+        if (len)
         {
             v.x /= len;
             v.y /= len;
@@ -210,7 +210,7 @@ union [[nodiscard]] Vector2T
     
     constexpr void normalize()
     {
-        if(x == 0 && y == 0)
+        if (x == 0 && y == 0)
         {
             return;
         }
@@ -222,7 +222,7 @@ union [[nodiscard]] Vector2T
         }
 #endif
         const Type len = length();
-        if(len)
+        if (len)
         {
             x /= len;
             y /= len;

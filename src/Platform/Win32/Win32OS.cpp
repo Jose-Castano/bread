@@ -148,15 +148,15 @@ Collections::ResultOnly<CreateDirectoryError> create_directory(Mem::Allocator& a
     HRESULT result = CreateDirectoryA(path.ptr(), NULL);
     allocator.free(Mem::to_bytes(path));
 
-    if(result == 0)
+    if (result == 0)
     {
         DWORD error_code = GetLastError();
         
-        if(error_code == ERROR_PATH_NOT_FOUND)
+        if (error_code == ERROR_PATH_NOT_FOUND)
         {
             return CreateDirectoryError::PathNotFound;
         }
-        else if(error_code == ERROR_ALREADY_EXISTS)
+        else if (error_code == ERROR_ALREADY_EXISTS)
         {
             return CreateDirectoryError::AlreadyExists;
         }
@@ -176,12 +176,12 @@ Collections::ResultOnly<CreateProcessError> create_process(Mem::Allocator& alloc
     Mem::copy(cmd, combined.view());
 
     DWORD creation_flags = 0;
-    if(Core::HasValue(flags & ProcessFlags::NoWindow))
+    if (Core::HasValue(flags & ProcessFlags::NoWindow))
     {
         creation_flags |= CREATE_NO_WINDOW;
     }
 
-    if(Core::HasValue(flags & ProcessFlags::NewConsole))
+    if (Core::HasValue(flags & ProcessFlags::NewConsole))
     {
         creation_flags |= CREATE_NEW_CONSOLE;
     }
@@ -199,10 +199,10 @@ Collections::ResultOnly<CreateProcessError> create_process(Mem::Allocator& alloc
 
     allocator.free(Mem::to_bytes(cmd));
 
-    if(result == 0)
+    if (result == 0)
     {
         DWORD last_error = GetLastError();
-        if(last_error == ERROR_FILE_NOT_FOUND)
+        if (last_error == ERROR_FILE_NOT_FOUND)
         {
             return CreateProcessError::FileNotFound;
         }

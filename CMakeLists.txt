@@ -1,6 +1,6 @@
 project("bread")
 
-if(MSVC)
+if (MSVC)
     foreach(flag_var
         CMAKE_CXX_FLAGS CMAKE_CXX_FLAGS_DEBUG
         CMAKE_CXX_FLAGS_RELEASE CMAKE_CXX_FLAGS_RELWITHDEBINFO
@@ -46,7 +46,7 @@ file(GLOB VULKAN_ADAPTER_SRC
 )
 
 set(PLATFORM_LIBRARIES "")
-if(ANDROID)
+if (ANDROID)
     file(GLOB PLATFORM_SRC
         # Audio drivers
         src/audio/aaudio/aaudio_driver.cpp

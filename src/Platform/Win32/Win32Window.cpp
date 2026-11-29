@@ -7,7 +7,7 @@ static inline Win32Window& _get_window_impl(Core::Opaque* impl);
 
 static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM wparam, LPARAM lparam)
 {
-	if(GetWindowLongPtrA(handle, GWLP_USERDATA) == 0)
+	if (GetWindowLongPtrA(handle, GWLP_USERDATA) == 0)
 	{
 		return DefWindowProcA(handle, msg, wparam, lparam);
 	}
@@ -46,7 +46,7 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 		Input::update_mouse_button(MouseButton::Right, false);
 
 		MouseButton buttons[] = {MouseButton::Left, MouseButton::Middle, MouseButton::Right};
-		for(MouseButton btn : buttons)
+		for (MouseButton btn : buttons)
 		{
 			Input::data.mouse_buttons[i32(btn)] = false;
 
@@ -67,11 +67,11 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 	case WM_MBUTTONUP:
 	{
 		MouseButton button = MouseButton::Middle;
-		if(msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP)
+		if (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP)
 		{
 			button = MouseButton::Left;
 		}
-		else if(msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP)
+		else if (msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP)
 		{
 			button = MouseButton::Right;
 		}
@@ -81,14 +81,14 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 			|| msg == WM_RBUTTONDOWN
 			|| msg == WM_MBUTTONDOWN);
 
-		if(Input::get_mouse_state(button))
+		if (Input::get_mouse_state(button))
 		{
 			SetCapture(handle);
     		window_data.mouse_captured = true;
 		}
 		else
 		{
-			if(window_data.mouse_captured)
+			if (window_data.mouse_captured)
 			{
 				ReleaseCapture();
 				window_data.mouse_captured = false;
@@ -155,7 +155,7 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
         i32 new_height = HIWORD(lparam);
 
 		// only for raster
-		if(window_data.dc != 0)
+		if (window_data.dc != 0)
 		{
 			window_data.bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
     		window_data.bmi.bmiHeader.biWidth = new_width;
@@ -212,7 +212,7 @@ static void _try_initialize_class()
 {
 	static bool initialized = false;
 
-	if(!initialized)
+	if (!initialized)
 	{
 		WNDCLASSEXA wc = {};
 		wc.cbSize = sizeof(wc);
@@ -262,7 +262,7 @@ Window::~Window()
 {
 	Win32Window& window_data = _get_window_impl(impl);
 
-	if(window_data.dc != NULL)
+	if (window_data.dc != NULL)
 	{
 		ReleaseDC(window_data.handle, window_data.dc);
 	}
@@ -298,7 +298,7 @@ void Window::poll()
 	Win32Window& window_data = _get_window_impl(impl);
 	
 	MSG msg;
-	while(PeekMessageA(&msg, window_data.handle, 0, 0, PM_REMOVE) != 0)
+	while (PeekMessageA(&msg, window_data.handle, 0, 0, PM_REMOVE) != 0)
 	{
 		TranslateMessage(&msg);
 		DispatchMessageA(&msg);
@@ -357,7 +357,7 @@ void Window::set_resizable(bool resizable)
 	Win32Window& window_data = _get_window_impl(impl);
 	LONG style = ::GetWindowLongA(window_data.handle, GWL_STYLE);
 
-	if(resizable)
+	if (resizable)
 	{
 		::SetWindowLongA(window_data.handle, GWL_STYLE, style | (WS_SIZEBOX | WS_MAXIMIZEBOX));
 	}

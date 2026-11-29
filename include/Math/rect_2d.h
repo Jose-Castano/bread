@@ -28,12 +28,12 @@ struct [[nodiscard]] Rect2DT
 
     [[nodiscard]] constexpr bool contains(const VectorType& point)
     {
-        if(point.x < position.x || point.y < position.y)
+        if (point.x < position.x || point.y < position.y)
         {
             return false;
         }
         
-        if(point.x > (position.x + size.width) || point.y > (position.y + size.height))
+        if (point.x > (position.x + size.width) || point.y > (position.y + size.height))
         {
             return false;
         }
@@ -51,7 +51,7 @@ struct [[nodiscard]] Rect2DT
 
     [[nodiscard]] constexpr bool is_colliding(const Rect2DT& other_rect)
     {
-        if(size.x == 0 || size.y == 0 || other_rect.size.x == 0 || other_rect.size.y == 0)
+        if (size.x == 0 || size.y == 0 || other_rect.size.x == 0 || other_rect.size.y == 0)
         {
             return false;
         }
