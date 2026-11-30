@@ -1,6 +1,7 @@
 #pragma once
 #include "Core/Slice.hpp"
 #include "Core/Templates.hpp"
+#include "Core/Interfaces.hpp"
 
 
 template<typename T>
@@ -59,6 +60,7 @@ template<typename T>
 constexpr void zero(Slice<T> dest);
 
 template<typename T>
+requires(Core::Movable<T> || Core::Copyable<T>)
 constexpr void swap(T& a, T& b)
 {
     T tmp = a;
