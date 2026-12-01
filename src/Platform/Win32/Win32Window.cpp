@@ -185,9 +185,10 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 		RECT client_rect;
 		GetClientRect(handle, &client_rect);
 
+		// make sure y is in [0, height - 1]
 		Vector2 screen_space_position = Vector2(
 			f32(GET_X_LPARAM(lparam)),
-			(client_rect.bottom - client_rect.top) - f32(GET_Y_LPARAM(lparam))
+			((client_rect.bottom - client_rect.top) - 1) - f32(GET_Y_LPARAM(lparam))
 		);
 		Input::data.mouse_position = screen_space_position;
 
