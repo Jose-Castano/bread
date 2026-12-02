@@ -73,7 +73,7 @@ void Vulkan::load_instance_procs(VkInstance instance)
     VK_INSTANCE_REQUIRED_LOAD(instance, vkCreateAndroidSurfaceKHR);
 #endif
     VK_INSTANCE_REQUIRED_LOAD(instance, vkDestroySurfaceKHR);
-    
+
     // device
     VK_INSTANCE_REQUIRED_LOAD(instance, vkCreateDevice);
     VK_INSTANCE_REQUIRED_LOAD(instance, vkDestroyDevice);
@@ -251,28 +251,6 @@ VkInstance Vulkan::create_instance(VulkanAdapter* adapter)
     };
 
     // Validation layer
-#if defined(BREAD_SHOW_DEBUG_INFO)
-    const VkBool32 verbose_value = VK_TRUE;
-    const VkBool32 gpu_validation = VK_TRUE;
-
-    const VkLayerSettingEXT layer_settings[] =
-    {
-        {
-            .pLayerName = "VK_LAYER_KHRONOS_validation",
-            .pSettingName = "printf_verbose",
-            .type = VK_LAYER_SETTING_TYPE_BOOL32_EXT,
-            .valueCount = 1,
-            .pValues = &verbose_value,
-        },
-        {
-            .pLayerName = "VK_LAYER_KHRONOS_validation",
-            .pSettingName = "validate_gpu_based",
-            .type = VK_LAYER_SETTING_TYPE_BOOL32_EXT,
-            .valueCount = 1,
-            .pValues = &gpu_validation
-        }
-    };
-
 #if defined(BREAD_SHOW_DEBUG_INFO) && defined(BREAD_WIN32)
     const char* vk_layers[] =
     {
@@ -280,24 +258,10 @@ VkInstance Vulkan::create_instance(VulkanAdapter* adapter)
     };
 #endif
 
-    VkLayerSettingsCreateInfoEXT layer_settings_create_info =
-    {
-        .sType = VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT,
-        .pNext = nullptr,
-        .settingCount = static_cast<uint32_t>(Core::ArraySize(layer_settings)),
-        .pSettings = layer_settings,
-    };
-    (void)layer_settings_create_info;
-#endif
-
     VkInstanceCreateInfo instance_info =
     {
         .sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
-#if defined(BREAD_SHOW_DEBUG_INFO)
-        .pNext = &layer_settings_create_info,
-#else
         .pNext = nullptr,
-#endif
         .flags = 0,
         .pApplicationInfo = &application_info,
 #if defined(BREAD_SHOW_DEBUG_INFO) && defined(BREAD_WIN32)
@@ -345,13 +309,13 @@ VkSurfaceKHR Vulkan::create_surface(VulkanAdapter* adapter, VkInstance instance,
 
             RegisterClassA(&wc);
         }
-        
+
         vk_surface_info.hwnd = CreateWindowExA(
             0, "Bread:vulkan_dummy", "-", WS_OVERLAPPEDWINDOW,
             0, 0, 200, 200, 0, 0, 0, 0
         );
     }
-    
+
     VkResult result = vk.vkCreateWin32SurfaceKHR(instance, &vk_surface_info, allocation_callbacks(adapter), &vk_surface);
 #elif defined(BREAD_ANDROID)
     VkAndroidSurfaceCreateInfoKHR vk_surface_info =
@@ -390,7 +354,7 @@ Vulkan::AdditionalExtensionSupport Vulkan::check_device_extensions(Slice<VkExten
 
     AdditionalExtensionSupport additional_extension_support = {};
     additional_extension_support.has_dynamic_rendering = _has_extension(vk_device_extensions, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
-    
+
     return additional_extension_support;
 }
 
@@ -420,7 +384,7 @@ void Vulkan::check_device_features(VkPhysicalDevice physical_device)
     VKFailOn(vk_float16_features.shaderFloat16 == VK_FALSE,
         "VkPhysicalDeviceShaderFloat16Int8FeaturesKHR::shaderFloat16 was required"
     );
-    
+
     VKFailOn(vk_1_1_features.shaderDrawParameters == VK_FALSE,
         "VkPhysicalDeviceVulkan11Features::shaderDrawParameters was required"
     );
@@ -522,4 +486,3 @@ void VKAPI_PTR Vulkan::_vk_driver_internal_free([[maybe_unused]] void* pUserData
 {
     VKDebugInfo("driver deletes {} bytes", size);
 }
-

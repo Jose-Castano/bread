@@ -177,6 +177,11 @@ static inline LRESULT WINAPI _default_window_proc(HWND handle, UINT msg, WPARAM 
 		};
 		
 		window_data.handle_event_fn(window_data.user_data, event);
+
+		// Making sure mouse position remains in the correct range
+		Input::data.mouse_position.x = Math::clamp<f32>(Input::data.mouse_position.x, 0, new_width - 1);
+		Input::data.mouse_position.y = Math::clamp<f32>(Input::data.mouse_position.x, 0, new_height - 1);
+
 		return 0;
 	}
 	break;
