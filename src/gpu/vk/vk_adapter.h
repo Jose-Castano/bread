@@ -3,7 +3,7 @@
 #include "Collections/HashMap.hpp"
 #include "gpu/gpu_adapter.h"
 #include "gpu/vk/vk_header.h"
-#include "Math/hash.h"
+#include "Math/Hash.hpp"
 #include "Mem/LinearAllocator.hpp"
 #include "OS/OS.hpp"
 #include "OS/mutex.h"
@@ -119,7 +119,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 		QueueFamily families[MaxQueueFamilyCount];
 
 		DeviceVulkanTable vk;
-		
+
 		FeatureLevel feature_level;
 
 		// device resources
@@ -165,7 +165,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 	{
 		VkDevice vk_device;
 		VkSemaphore vk_semaphore;
-	
+
 		GPU::DeviceID device;
 	};
 
@@ -214,7 +214,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 	{
 		VkDevice vk_device;
 		VkImage vk_image;
-		
+
 		GPU::TextureFormat format;
 		Vector3U extent;
 
@@ -297,7 +297,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 	{
 		VkDevice vk_device;
 		VkCommandPool vk_command_pool;
-	
+
 		GPU::DeviceID device;
 	};
 
@@ -402,7 +402,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 
 	GPU::SamplerID sampler_create(GPU::DeviceID device, const GPU::SamplerCreateInfo& ci) override;
 	void sampler_destroy(GPU::SamplerID sampler) override;
-	
+
 	GPU::TextureID texture_create(GPU::DeviceID device, const GPU::TextureCreateInfo& ci) override;
 	void texture_destroy(GPU::TextureID texture) override;
 	GPU::MemoryRequirements texture_get_memory_requirements(GPU::TextureID texture) override;
@@ -490,7 +490,7 @@ struct VulkanAdapter final : InternalGPU::GPUAdapter
 		const Slice<u32>& acquired, VkQueueFlags vk_queue_flags);
 	static uint32_t _get_queue_family_for_present(VkPhysicalDevice vk_physical_device, VkSurfaceKHR vk_surface,
 		const Slice<VkQueueFamilyProperties2>& vk_families);
-	
+
 	static void _vk_get_surface_format(GPU::TextureFormat surface_format, VkFormat* vk_image_format, VkColorSpaceKHR* vk_color_space);
 	static VkSurfaceCapabilitiesKHR _vk_get_surface_capabilities(VkPhysicalDevice vk_physical_device, VkSurfaceKHR vk_surface);
 	static VkExtent2D _vk_get_swap_chain_extent(const Vector2U& size, const VkSurfaceCapabilitiesKHR& vk_capabilities);

@@ -1,5 +1,5 @@
 #pragma once
-#include "Math/funcs/sin.h"
+#include "Math/Funcs/Sin.hpp"
 
 namespace Math::impl
 {

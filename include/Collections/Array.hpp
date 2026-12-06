@@ -3,7 +3,7 @@
 #include "Collections/BaseIterator.hpp"
 #include "Mem/Allocator.hpp"
 #include "Mem/Utils.hpp"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 
 
 namespace Collections
@@ -19,7 +19,7 @@ struct [[nodiscard]] ArrayIterator : BaseIterator<T>
 
     T* base;
     usize extent;
-    
+
     T& operator*() const { return *base; }
     T* operator->() const { return base; }
 
@@ -117,7 +117,7 @@ struct [[nodiscard]] Array final
     }
 
     /**
-    * @brief Return An iterator reflecting the current content of the array. 
+    * @brief Return An iterator reflecting the current content of the array.
     */
     template<typename Self>
     Iterator iter(this Self& self)
@@ -128,7 +128,7 @@ struct [[nodiscard]] Array final
             .extent = self.count,
         };
     }
-    
+
     /**
     * @brief Check if the array is empty.
     */
@@ -240,14 +240,14 @@ struct [[nodiscard]] Array final
     void reserve(const usize new_capacity)
     {
         _ensure_capacity(new_capacity);
-    }    
-    
+    }
+
     void clear()
     {
         _destruct_objects();
         count = 0;
     }
-    
+
     template<typename Self>
     Slice<Type> slice(this Self& self) { return self.items.slice(self.count); }
 
@@ -263,10 +263,10 @@ struct [[nodiscard]] Array final
         {
             return;
         }
-        
+
         usize new_cap = items.len + (items.len / 2);
         new_cap = Math::max(new_cap, required_capacity);
-        
+
         if (!allocator.realloc(Mem::to_bytes(items), sizeof(Type) * new_cap, alignof(Type)))
         {
             Slice new_items = Mem::from_bytes<Type>(
@@ -278,7 +278,7 @@ struct [[nodiscard]] Array final
                 Mem::copy(new_items, items);
                 allocator.free(Mem::to_bytes(items));
             }
-            
+
             items = new_items;
         }
         else

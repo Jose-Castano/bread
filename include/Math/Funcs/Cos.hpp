@@ -1,5 +1,5 @@
 #pragma once
-#include "Math/constants.h"
+#include "Math/Constants.hpp"
 
 
 namespace Math::impl

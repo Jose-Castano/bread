@@ -1,6 +1,6 @@
 #pragma once
-#include "Math/funcs/sin.h"
-#include "Math/funcs/cos.h"
+#include "Math/Funcs/Sin.hpp"
+#include "Math/Funcs/Cos.hpp"
 #include "Platform/instrinsics.h"
 
 

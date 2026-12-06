@@ -1,6 +1,6 @@
 #pragma once
-#include "Math/constants.h"
-#include "Math/funcs/abs.h"
+#include "Math/Constants.hpp"
+#include "Math/Funcs/Abs.hpp"
 
 
 namespace Math::impl

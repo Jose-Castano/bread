@@ -2,9 +2,9 @@
 #include "Collections/ID.hpp"
 #include "Collections/StringView.hpp"
 #include "Mem/Allocator.hpp"
-#include "Math/vec2.h"
-#include "Math/vec3.h"
-#include "Math/vec4.h"
+#include "Math/Vec2.hpp"
+#include "Math/Vec3.hpp"
+#include "Math/Vec4.hpp"
 
 
 namespace InternalGPU
@@ -98,7 +98,7 @@ namespace GPU
 		StorageBuffer,
 		CombinedTextureSampler,
 	};
-	
+
 	enum class ShaderStage
 	{
 		/*
@@ -127,7 +127,7 @@ namespace GPU
 	enum class PipelineStages
 	{
 		Begin = Bit(0),
-		
+
 		VertexInput = Bit(1),
 		VertexShader = Bit(2),
 		FragmentShader = Bit(3),
@@ -136,7 +136,7 @@ namespace GPU
 		ComputeShader = Bit(6),
 		RenderOutput = Bit(7),
 		Transfer = Bit(8),
-		
+
 		End = Bit(31),
 	};
 
@@ -156,7 +156,7 @@ namespace GPU
 	};
 
 	// ====== STRUCTS ======
-	
+
 	/*
 	* Physical Device API
 	*/
@@ -284,7 +284,7 @@ namespace GPU
 		SemaphoreID semaphore;
 		FenceID fence;
 	};
-	
+
 	/**
 	* Create a swap chain to present content on a surface.
 	* @param device Logical device where the resource will reside.
@@ -453,7 +453,7 @@ namespace GPU
 		*/
 		TransferDestination = Bit(4),
 	};
-	
+
 	struct BufferCreateInfo
 	{
 		BufferUsage usage;
@@ -848,7 +848,7 @@ namespace GPU
 			return create(DescriptorType::CombinedTextureSampler, count);
 		};
 	};
-	
+
 	struct DescriptorPoolCreateInfo
 	{
 		u32 max_sets;
@@ -1274,7 +1274,7 @@ namespace GPU
 		bool stencil_test_enable;
 		f32 min_depth_bounds;
 		f32 max_depth_bounds;
-		
+
 		static constexpr DepthStencilState create(bool depth_test_enable, bool depth_write_enable,
 			bool depth_bounds_test_enable, bool stencil_test_enable, f32 min_depth_bounds,
 			f32 max_depth_bounds)
@@ -1622,7 +1622,7 @@ namespace GPU
 			return create(buffer_offset, 0, 0, texture_subresource_layer, texture_offset, texture_extent);
 		}
 	};
-	
+
 	struct CopyBufferToTextureInfo
 	{
 		BufferID src_buffer;
@@ -1747,4 +1747,3 @@ EnableBitOp(GPU::ShaderStage);
 EnableBitOp(GPU::PipelineStages);
 EnableBitOp(GPU::ColorComponentFlags);
 EnableBitOp(GPU::AccessMasks);
-

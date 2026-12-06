@@ -2,7 +2,7 @@
 #include "Core/Header.hpp"
 #include "gpu/gpu.h"
 #include "Mem/Allocator.hpp"
-#include "Math/vec2.h"
+#include "Math/Vec2.hpp"
 
 
 struct SurfaceID;

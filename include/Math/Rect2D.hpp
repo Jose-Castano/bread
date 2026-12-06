@@ -1,5 +1,5 @@
 #pragma once
-#include "Math/vec2.h"
+#include "Math/Vec2.hpp"
 
 
 /*
@@ -13,14 +13,14 @@ struct [[nodiscard]] Rect2DT
 
     VectorType position;
     VectorType size;
-    
+
     static constexpr Rect2DT zero() { return Rect2DT(0, 0, 0, 0); }
     static constexpr Rect2DT one() { return Rect2DT(1, 1, 1, 1); }
-    
+
     constexpr Rect2DT() = default;
     constexpr explicit Rect2DT(const Type x, const Type y, const Type w, const Type h) : position(x, y), size(w, h) {}
     constexpr explicit Rect2DT(const VectorType& pos, const VectorType& sz) : position(pos), size(sz) {}
-    
+
     [[nodiscard]] constexpr bool operator==(const Rect2DT& other) const
     {
 		return position == other.position && size == other.size;
@@ -32,7 +32,7 @@ struct [[nodiscard]] Rect2DT
         {
             return false;
         }
-        
+
         if (point.x > (position.x + size.width) || point.y > (position.y + size.height))
         {
             return false;

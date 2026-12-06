@@ -2,7 +2,7 @@
 #include "Core/Header.hpp"
 #include "Mem/Allocator.hpp"
 #include "Mem/Utils.hpp"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 
 
 namespace Collections

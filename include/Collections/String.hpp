@@ -3,7 +3,7 @@
 #include "Collections/StringView.hpp"
 #include "fmt/fmt.h"
 #include "IO/Writer.hpp"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 #include "Mem/Allocator.hpp"
 
 
@@ -30,7 +30,7 @@ struct [[nodiscard]] String
     {
         return String(allocator, 0, chars);
     }
-    
+
     String(Mem::Allocator& allocator, usize initial_size, StringView initial_content)
     : allocator(allocator), chars(), count()
     {
@@ -57,7 +57,7 @@ struct [[nodiscard]] String
             chars = {};
         }
     }
-    
+
     [[nodiscard]] char get(usize index) const
     {
         DebugAssert(index < count, "index out of range");
@@ -157,7 +157,7 @@ struct [[nodiscard]] String
     {
         return view().ends_with(str);
     }
-    
+
     StringView view() const
     {
         return StringView(chars.ptr(), count);

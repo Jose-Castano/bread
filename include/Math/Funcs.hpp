@@ -1,17 +1,18 @@
 #pragma once
 #include "Core/Header.hpp"
 
-#include "Math/funcs/abs.h"
-#include "Math/funcs/acos.h"
-#include "Math/funcs/atan2.h"
-#include "Math/funcs/cos.h"
-#include "Math/funcs/floor.h"
-#include "Math/funcs/log2.h"
-#include "Math/funcs/pow.h"
-#include "Math/funcs/sin.h"
-#include "Math/funcs/sincos.h"
-#include "Math/funcs/sqrt.h"
-#include "Math/funcs/tan.h"
+#include "Math/Funcs/Abs.hpp"
+#include "Math/Funcs/Acos.hpp"
+#include "Math/Funcs/Atan.hpp"
+#include "Math/Funcs/Atan2.hpp"
+#include "Math/Funcs/Cos.hpp"
+#include "Math/Funcs/Floor.hpp"
+#include "Math/Funcs/Log2.hpp"
+#include "Math/Funcs/Pow.hpp"
+#include "Math/Funcs/Sin.hpp"
+#include "Math/Funcs/SinCos.hpp"
+#include "Math/Funcs/Sqrt.hpp"
+#include "Math/Funcs/Tan.hpp"
 
 
 namespace Math
@@ -68,13 +69,6 @@ requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
 
 template<typename T>
 requires(Core::IsArithmetic<T>)
-[[nodiscard]] constexpr T sign(T v)
-{
-    return v > 0 ? T(1) : v < 0 ? T(-1) : T(0);
-}
-
-template<typename T>
-requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T clamp(T value, T min, T max)
 {
     return value < min ? min
@@ -118,7 +112,8 @@ requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
     }
     else
     {
-        return a < min<T>(args...) ? a : min<T>(args...);
+        T b = min<T>(args...);
+        return a < b ? a : b;
     }
 }
 
@@ -132,7 +127,8 @@ requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
     }
     else
     {
-        return a > max<T>(args...) ? a : max<T>(args...);
+        T b = max<T>(args...);
+        return a > b ? a : b;
     }
 }
 
@@ -239,11 +235,16 @@ requires(Core::IsArithmetic<T>)
 
 template<typename T>
 requires(Core::IsArithmetic<T>)
+[[nodiscard]] constexpr T atan(T x)
+{
+    return impl::atan_approx<T>(x);
+}
+
+template<typename T>
+requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T atan2(T y, T x)
 {
     return impl::atan2_approx<T>(y, x);
 }
 
 }
-
-

@@ -1,6 +1,5 @@
 #pragma once
-#include "Math/constants.h"
-#include "Platform/instrinsics.h"
+#include "Math/Constants.hpp"
 
 
 namespace Math::impl
@@ -37,10 +36,10 @@ constexpr T sin_approx(T x)
 
     term *= -x2 * fact_1_5;     // +x^5 / 5!
     result += term;
-    
+
     term *= -x2 * fact_1_7;     // -x^7 / 7!
     result += term;
-    
+
     term *= -x2 * fact_1_9;     // +x^9 / 9!
     result += term;
 

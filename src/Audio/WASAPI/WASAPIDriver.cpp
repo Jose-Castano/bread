@@ -1,6 +1,6 @@
 #include "Audio/WASAPI/WASAPIDriver.hpp"
 
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 
 
 alignas(alignof(WASAPIDriver::InternalData)) static u8 place_holder_memory[sizeof(WASAPIDriver::InternalData)]{};
@@ -30,10 +30,10 @@ WASAPIDriver::WASAPIDriver(Mem::Allocator& allocator)
         __uuidof(IAudioClient), CLSCTX_ALL,
         nullptr, reinterpret_cast<void**>(&get_data().output_device.audio_client)
     );
-    
-    get_data().output_device.wave_format = WAVE_FORMAT_UNKNOWN;    
+
+    get_data().output_device.wave_format = WAVE_FORMAT_UNKNOWN;
     WAVEFORMATEX* mix_format = {};
-    
+
     get_data().output_device.audio_client->GetMixFormat(&mix_format);
     WAVEFORMATEXTENSIBLE* extensible = reinterpret_cast<WAVEFORMATEXTENSIBLE*>(mix_format);
 
@@ -164,7 +164,7 @@ void WASAPIDriver::output_send_frames(const Slice<Audio::Frame>& frames)
 
     u8* buffer_out = nullptr;
     get_data().output_device.render_client->GetBuffer(frame_count, &buffer_out);
-    
+
     f32* buffer_out_f = reinterpret_cast<f32*>(buffer_out);
 
     // TODO: 16/24/32 PCM format support
@@ -178,7 +178,7 @@ void WASAPIDriver::output_send_frames(const Slice<Audio::Frame>& frames)
 
                 buffer_out_f[(i * get_data().output_device.channels) + 0] = frame.left;
                 buffer_out_f[(i * get_data().output_device.channels) + 1] = frame.right;
-                
+
                 for (usize j = Audio::OutputChannels; j < get_data().output_device.channels; i++)
                 {
                     buffer_out_f[(i * get_data().output_device.channels) + j] = 0.F;
@@ -203,4 +203,3 @@ void WASAPIDriver::output_send_frames(const Slice<Audio::Frame>& frames)
 
     get_data().output_device.render_client->ReleaseBuffer(frame_count, 0);
 }
-

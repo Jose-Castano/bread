@@ -2,7 +2,7 @@
 #include "Core/Header.hpp"
 #include "Debug/Assertion.hpp"
 #include "fmt/fmt.h"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 #include "Platform/instrinsics.h"
 
 
@@ -28,10 +28,10 @@ union [[nodiscard]] Vector2T
 
     static constexpr Vector2T zero() { return Vector2T(0); }
     static constexpr Vector2T one() { return Vector2T(1); }
-    
+
     static constexpr Vector2T up() { return Vector2T(0, 1); }
     static constexpr Vector2T down() { return Vector2T(0, -1); }
-    
+
     static constexpr Vector2T right() { return Vector2T(1, 0); }
     static constexpr Vector2T left() { return Vector2T(-1, 0); }
 
@@ -60,11 +60,11 @@ union [[nodiscard]] Vector2T
     {
         return Math::lerp<Vector2T>(v0, v1, t);
     }
-    
+
     constexpr Vector2T() : x(Type(0)), y(Type(0)) {};
     constexpr explicit Vector2T(const Type _x, const Type _y) : x(_x), y(_y) {}
     constexpr explicit Vector2T(const Type v) : x(v), y(v) {}
-    
+
     template<typename T2>
     constexpr explicit Vector2T(const Vector2T<T2>& v) : x(Type(v.x)), y(Type(v.y)) {}
 
@@ -85,7 +85,7 @@ union [[nodiscard]] Vector2T
     {
         return Vector2T{x + v.x, y + v.y};
     }
-    
+
     constexpr Vector2T operator+(Type v) const
     {
         return Vector2T{x + v, y + v};
@@ -95,7 +95,7 @@ union [[nodiscard]] Vector2T
     {
         return Vector2T{x - v.x, y - v.y};
     }
-    
+
     constexpr Vector2T operator-(Type v) const
     {
         return Vector2T{x - v, y - v};
@@ -167,7 +167,7 @@ union [[nodiscard]] Vector2T
     {
 		return x == v.x && y == v.y;
     }
-    
+
     constexpr Type length() const
     {
         return Math::sqrt(dot(*this));
@@ -207,7 +207,7 @@ union [[nodiscard]] Vector2T
 
         return v;
     }
-    
+
     constexpr void normalize()
     {
         if (x == 0 && y == 0)
@@ -257,6 +257,3 @@ struct Formatter<Vector2T<T>>
 };
 
 }
-
-
-

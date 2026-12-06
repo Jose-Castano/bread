@@ -1,6 +1,6 @@
 #include "Platform/platform_header.h"
 
-#include "Math/random.h"
+#include "Math/Random.hpp"
 
 
 namespace Math

@@ -1,5 +1,5 @@
 #pragma once
-#include "Math/funcs/floor.h"
+#include "Math/Funcs/Floor.hpp"
 
 
 namespace Math

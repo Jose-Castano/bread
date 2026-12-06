@@ -2,7 +2,7 @@
 #include "Core/Header.hpp"
 #include "Debug/Assertion.hpp"
 #include "fmt/fmt.h"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 
 
 template <typename T>
@@ -17,16 +17,16 @@ union [[nodiscard]] Vector3T
         T y;
         T z;
     };
-    
+
     static constexpr Vector3T zero() { return Vector3T(0); }
     static constexpr Vector3T one() { return Vector3T(1); }
-    
+
     static constexpr Vector3T up() { return Vector3T(0, 1, 0); }
     static constexpr Vector3T down() { return Vector3T(0, -1, 0); }
-    
+
     static constexpr Vector3T right() { return Vector3T(1, 0, 0); }
     static constexpr Vector3T left() { return Vector3T(-1, 0, 0); }
-    
+
     static constexpr Vector3T cross(const Vector3T& v1, const Vector3T& v2)
     {
         return Vector3T
@@ -36,11 +36,11 @@ union [[nodiscard]] Vector3T
             (v1.x * v2.y) - (v1.y * v2.x)
         };
     }
-    
+
     constexpr Vector3T() : x(0), y(0), z(0) {}
     constexpr explicit Vector3T(const T _x, const T _y, const T _z) : x(_x), y(_y), z(_z) {}
     constexpr explicit Vector3T(const T v) : x(v), y(v), z(v) {}
-    
+
     template<typename T2>
     constexpr explicit Vector3T(const Vector3T<T2>& v) : x(T2(v.x)), y(T2(v.y)), z(T2(v.z)) {}
 
@@ -139,7 +139,7 @@ union [[nodiscard]] Vector3T
     {
         return x == v.x && y == v.y && z == v.z;
     }
-    
+
     constexpr T length() const
     {
         return Math::sqrt(dot(*this));
@@ -155,7 +155,7 @@ union [[nodiscard]] Vector3T
             z /= len;
         }
     }
-    
+
     constexpr T dot(const Vector3T& v) const
     {
         return (x * v.x) + (y * v.y) + (z * v.z);

@@ -1,6 +1,6 @@
 #pragma once
-#include "Math/mat4.h"
-#include "Math/vec3.h"
+#include "Math/Mat4.hpp"
+#include "Math/Vec3.hpp"
 
 // Projection like Mat4 is in row major order
 struct [[nodiscard]] Projection : Mat4
@@ -36,7 +36,7 @@ struct [[nodiscard]] Projection : Mat4
 
         return matrix;
     }
-    
+
     constexpr Projection() : Mat4() {}
     constexpr Projection(const Vector4& _00, const Vector4& _10, const Vector4& _20, const Vector4& _30)
         : Mat4(_00, _10, _20, _30) {}

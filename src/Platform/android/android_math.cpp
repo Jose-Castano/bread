@@ -1,6 +1,6 @@
 #include "Platform/platform_header.h"
 
-#include "Math/random.h"
+#include "Math/Random.hpp"
 
 
 namespace Math
@@ -43,7 +43,7 @@ i64 random_signed(i64 min_value, i64 max_value)
     {
         r = random_u64();
     } while (r < threshold);
-    
+
     return min_value + i64(r % range);
 }
 

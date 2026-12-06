@@ -1,5 +1,5 @@
 #pragma once
-#include "Math/vec2.h"
+#include "Math/Vec2.hpp"
 
 
 /*
@@ -13,7 +13,7 @@ struct [[nodiscard]] AABB
 	[[nodiscard]] constexpr bool intersecs(const AABB& aabb) const
 	{
 		return !(aabb.min.x > max.x
-			|| aabb.min.y > max.y 
+			|| aabb.min.y > max.y
 			|| min.x > aabb.max.x
 			|| min.y > aabb.max.y);
 	}

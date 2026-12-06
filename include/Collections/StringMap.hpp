@@ -4,7 +4,7 @@
 #include "Core/Pair.hpp"
 #include "Mem/Allocator.hpp"
 #include "Mem/Utils.hpp"
-#include "Math/hash.h"
+#include "Math/Hash.hpp"
 
 
 

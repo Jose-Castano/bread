@@ -1,6 +1,6 @@
 #pragma once
 #include "Display/Display.hpp"
-#include "Math/rect_2d.h"
+#include "Math/Rect2D.hpp"
 
 
 struct Window
@@ -18,7 +18,7 @@ struct Window
     void cpu_present(MemoryAddress pixels, const Rect2DI& dest, const Rect2DI& source);
 
     void poll();
-    
+
     Vector2I get_size() const;
     void set_size(const Vector2I& new_size);
     MemoryAddress get_native_handle() const;

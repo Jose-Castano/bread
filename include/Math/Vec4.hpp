@@ -2,7 +2,7 @@
 #include "Core/Header.hpp"
 #include "Debug/Assertion.hpp"
 #include "fmt/fmt.h"
-#include "Math/funcs.h"
+#include "Math/Funcs.hpp"
 
 
 template <typename T>
@@ -18,14 +18,14 @@ union [[nodiscard]] Vector4T
         T z;
         T w;
     };
-    
+
     static constexpr Vector4T zero() { return Vector4T(0); }
     static constexpr Vector4T one() { return Vector4T(1); }
-    
+
     constexpr Vector4T() : x(0), y(0), z(0), w(0) {}
     constexpr Vector4T(const T _x, const T _y, const T _z, const T _w) : x(_x), y(_y), z(_z), w(_w) {}
     constexpr explicit Vector4T(const T v) : x(v), y(v), z(v), w(v) {}
-    
+
     template<typename T2>
     constexpr explicit Vector4T(const Vector4T<T2>& v) : x(T2(v.x)), y(T2(v.y)), z(T2(v.z)), w(T2(v.w)) {}
 
@@ -130,7 +130,7 @@ union [[nodiscard]] Vector4T
     {
         return x == v.x && y == v.y && z == v.z && w == v.w;
     }
-    
+
     constexpr T length() const
     {
         return Math::sqrt(dot(*this));
@@ -147,7 +147,7 @@ union [[nodiscard]] Vector4T
             w /= len;
         }
     }
-    
+
     constexpr T dot(const Vector4T& v) const
     {
         return (x * v.x) + (y * v.y) + (z * v.z) + (w * v.w);
