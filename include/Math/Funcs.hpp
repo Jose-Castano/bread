@@ -3,6 +3,7 @@
 
 #include "Math/Funcs/Abs.hpp"
 #include "Math/Funcs/Acos.hpp"
+#include "Math/Funcs/Asin.hpp"
 #include "Math/Funcs/Atan.hpp"
 #include "Math/Funcs/Atan2.hpp"
 #include "Math/Funcs/Cos.hpp"
@@ -219,6 +220,19 @@ requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T tan(T rads)
 {
     return impl::tan_approx<T>(rads);
+}
+
+/*
+* Compute the asin(x).
+*
+* @param r Angle in radians.
+*/
+template<typename T>
+requires(Core::IsArithmetic<T>)
+[[nodiscard]] constexpr T asin(T rads)
+{
+    DebugAssert(rads >= -1 and rads <= 1, "out of domain")
+    return impl::asin_approx(rads);
 }
 
 /*

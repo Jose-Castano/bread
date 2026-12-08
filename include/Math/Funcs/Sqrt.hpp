@@ -6,36 +6,36 @@
 namespace Math
 {
 
-//TODO: Make the constexpr version perfomance
-template<typename T>
+// https://en.wikipedia.org/wiki/Square_root_algorithms#Heron's_method
+template<typename T, T tolerance = T(1e-10)>
 requires(Core::IsFloatingPoint<T>)
-[[nodiscard]] constexpr T sqrt(T n)
+[[nodiscard]] constexpr T sqrt(const T x)
 {
 #if BREAD_ENABLE_INTRISICS
     if !consteval
     {
-        return PlatformIntrisics::sqrt(n);
+        return PlatformIntrisics::sqrt(x);
     }
 #endif
 
-    if (n == T(0))
+    if (x == T(0))
     {
-        return n;
+        return x;
     }
 
-    const T tolerance = T(1e-10);
-    T x = n;
+    T x_n = x;
 
     while (true)
     {
-        const T root = T(0.5) * (x + (n / x));
+        const T root = T(0.5) * (x_n + (x / x_n));
 
-        if (Math::abs(root - x) < tolerance)
+        // the difference between the new one and the last one becomes smaller with each iteration
+        if (Math::abs(root - x_n) < tolerance)
         {
             return root;
         }
 
-        x = root;
+        x_n = root;
     }
 }
 

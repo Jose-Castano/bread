@@ -30,18 +30,11 @@ constexpr T atan_approx(T x)
 
     if(abs_x > 3)
     {
-        if(x > 0)
-        {
-            return (PIOverTwo<T> - (1/x));
-        }
-        else
-        {
-            return (-PIOverTwo<T> - (1/x));
-        }
+        return abs_x*PIOverTwo<T> - (1/abs_x);
     }
     else
     {
-        return Math::sign(x) * (a1*x + a2*(x*x) + a3*(x*x*x));
+        return Math::sign(x) * (a1*abs_x + a2*(abs_x*abs_x) + a3*(abs_x*abs_x*abs_x));
     }
 }
 
