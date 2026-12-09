@@ -19,6 +19,10 @@
 namespace Math
 {
 
+/*
+* Returns the integer part of 'value'.
+* @tparam Result Integer target.
+*/
 template<typename Result, typename T>
 requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
 [[nodiscard]] constexpr Result trunc(T value)
@@ -26,6 +30,9 @@ requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
     return Result(value);
 }
 
+/*
+* Returns the fractional part of 'value'
+*/
 template<typename T>
 requires(Core::IsFloatingPoint<T>)
 [[nodiscard]] constexpr T frac(T value)
@@ -34,11 +41,14 @@ requires(Core::IsFloatingPoint<T>)
     return value - T(t);
 }
 
-template<typename T>
+/*
+*  Returns the nearest integer value to 'value' moving to +inf.
+*/
+template<typename T, typename TestIntegerType = i64>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T ceil(T x)
 {
-    i64 xi = i64(x);
+    const TestIntegerType xi = TestIntegerType(x);
 
     if (x == xi)
     {
@@ -54,6 +64,9 @@ requires(Core::IsArithmetic<T>)
     }
 }
 
+/*
+*  Returns the nearest integer value to 'value' +/- 0.5.
+*/
 template<typename Result, typename T>
 requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
 [[nodiscard]] constexpr Result round(T value)
@@ -68,6 +81,12 @@ requires(Core::IsInteger<Result> && Core::IsFloatingPoint<T>)
     }
 }
 
+/*
+*  Returns a value that is in the range ['min', 'max'], otherwise return the same value.
+* @param value Any value.
+* @param min Minimum value.
+* @param max Maximum value.
+*/
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T clamp(T value, T min, T max)
@@ -102,7 +121,9 @@ requires(Core::IsArithmetic<T>)
     return p;
 }
 
-
+/*
+*  Returns the minimum number in the pack list, at least one number is expected
+*/
 template<typename T, typename... TArgs>
 requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
 [[nodiscard]] constexpr T min(T a, TArgs... args)
@@ -118,6 +139,9 @@ requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
     }
 }
 
+/*
+*  Returns the maximum number in the pack list, at least one number is expected
+*/
 template<typename T, typename... TArgs>
 requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
 [[nodiscard]] constexpr T max(T a, TArgs... args)
@@ -133,18 +157,17 @@ requires(Core::IsArithmetic<T> && (Core::IsArithmetic<TArgs> && ...))
     }
 }
 
+/*
+* Performs linear interpolation.
+* @param start Start position.
+* @param end End position.
+* @param step Step Amount.
+*/
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T lerp(const T start, const T end, const T step)
 {
     return start + (end - start) * step;
-}
-
-template<typename T>
-[[nodiscard]] constexpr T move_to(const T start, const T end, T step)
-requires(Core::IsArithmetic<T>)
-{
-    return dist<T>(start, end) <= step ? end : start + sign(end - start) * step;
 }
 
 // Mod
@@ -163,15 +186,21 @@ requires(Core::IsArithmetic<T>)
     }
 }
 
-// Angles
-
+/*
+* Converts degrees to radians.
+* @param deg Degree Value
+*/
 template<typename T>
 requires(Core::IsArithmetic<T>)
-[[nodiscard]] constexpr T rads(const T degrees)
+[[nodiscard]] constexpr T rads(const T deg)
 {
-    return (PI<T> / T(180)) * degrees;
+    return (PI<T> / T(180)) * deg;
 }
 
+/*
+* Converts radians to degrees.
+* @param rads Radian value.
+*/
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T degrees(const T rads)
@@ -181,7 +210,6 @@ requires(Core::IsArithmetic<T>)
 
 /*
 * Compute the sine(x).
-*
 * @param r Angle in radians.
 */
 template<typename T>
@@ -193,7 +221,6 @@ requires(Core::IsArithmetic<T>)
 
 /*
 * Compute the cosine(x).
-*
 * @param r Angle in radians.
 */
 template<typename T>
@@ -212,7 +239,6 @@ constexpr void sincos(T* s, T* c, T rads)
 
 /*
 * Compute the tan(x).
-*
 * @param r Angle in radians.
 */
 template<typename T>
@@ -224,26 +250,25 @@ requires(Core::IsArithmetic<T>)
 
 /*
 * Compute the asin(x).
-*
 * @param r Angle in radians.
 */
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T asin(T rads)
 {
-    DebugAssert(rads >= -1 and rads <= 1, "out of domain")
+    DebugAssert(rads >= -1 and rads <= 1, "out of domain");
     return impl::asin_approx(rads);
 }
 
 /*
 * Compute the acos(x).
-*
 * @param r Angle in radians.
 */
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T acos(T rads)
 {
+    DebugAssert(rads >= -1 and rads <= 1, "out of domain");
     return impl::acos_approx(rads);
 }
 

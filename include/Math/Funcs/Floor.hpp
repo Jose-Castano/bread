@@ -5,12 +5,23 @@
 namespace Math
 {
 
-template<typename T, typename Integer = Core::Conditional<Core::IsSame<T, f32>, i32, i64>>
+/*
+*  Returns the nearest integer value to 'value' moving to -inf.
+*/
+template<typename T, typename TestIntegerType = i64>
 requires(Core::IsFloatingPoint<T>)
-[[nodiscard]] constexpr Integer floor(T value)
+[[nodiscard]] constexpr T floor(T value)
 {
-    const Integer i = Integer(value);
-    return (value < 0 && value != static_cast<T>(i)) ? (i - 1) : i;
+    const TestIntegerType i = TestIntegerType(value);
+
+    if(value < 0 && value != static_cast<T>(i))
+    {
+        return i - 1;
+    }
+    else
+    {
+        return i;
+    }
 }
 
 }

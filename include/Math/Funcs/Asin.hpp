@@ -10,20 +10,20 @@ namespace Math::impl
 
 // solve linear system x from 0 to 0.7 with step 7/30
 //
-// x_1= 1.014289
-// x_2= -0.098679
-// x_3= 0.331334
+// x_1 = 1.014289
+// x_2 = -0.098679
+// x_3 = 0.331334
 // only positive x <= 0.7
 template<typename T>
 requires(Core::IsArithmetic<T>)
 constexpr T asin_0_7(T x)
 {
-    // geogebra absulute error: integral|f-g| = 0.0003237765705
+    // geogebra absulute error: max|f-g| (0.6179108119505, 0.0011509689792)
     const T a1 = T(1.014289);
     const T a2 = T(-0.098679);
     const T a3 = T(0.331334);
 
-    return a1*x + a2*(x*x) + a3*(x*x*x);
+    return x * (a1 + x*(a2 + a3*x));
 }
 
 // asin(-x) = -asin(x)
@@ -31,7 +31,7 @@ constexpr T asin_0_7(T x)
 // asin_0_7
 //
 // for |x| > 0.7
-// PI/2 - 2*sin( sqrt() )
+// PI/2 - 2*asin( sqrt((1 - x)/2) )
 template<typename T>
 requires(Core::IsArithmetic<T>)
 constexpr T asin_approx(T x)
