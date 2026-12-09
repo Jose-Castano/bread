@@ -57,7 +57,7 @@ struct [[nodiscard]] ArrayIterator : BaseIterator<T>
 * You can add/remove/modify items.
 * @tparam T Element type, it can not be trivialy constructible: T value = {};
 */
-template<typename T>
+template<typename T, usize AddressAlignment = 16>
 struct [[nodiscard]] Array final
 {
     DisableCopy(Array);
@@ -94,7 +94,7 @@ struct [[nodiscard]] Array final
         initial_capacity = Math::max(initial_capacity, initial_content.len);
 
         items = Mem::from_bytes<Type>(
-            allocator.alloc(sizeof(Type) * initial_capacity, alignof(Type))
+            allocator.alloc(sizeof(Type) * initial_capacity, AddressAlignment)
         );
         count = 0;
 
@@ -267,10 +267,10 @@ struct [[nodiscard]] Array final
         usize new_cap = items.len + (items.len / 2);
         new_cap = Math::max(new_cap, required_capacity);
 
-        if (!allocator.realloc(Mem::to_bytes(items), sizeof(Type) * new_cap, alignof(Type)))
+        if (!allocator.realloc(Mem::to_bytes(items), sizeof(Type) * new_cap, AddressAlignment))
         {
             Slice new_items = Mem::from_bytes<Type>(
-                allocator.alloc(sizeof(Type) * new_cap, alignof(Type))
+                allocator.alloc(sizeof(Type) * new_cap, AddressAlignment)
             );
 
             if (items.ptr())

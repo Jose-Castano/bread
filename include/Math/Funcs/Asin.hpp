@@ -39,7 +39,7 @@ constexpr T asin_approx(T x)
     const T abs_x = Math::abs(x);
     const T sign_x = Math::sign(x);
 
-    if(abs_x <= T(0.7))
+    if (abs_x <= T(0.7))
     {
         return sign_x * asin_0_7(abs_x);
     }

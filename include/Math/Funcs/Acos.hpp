@@ -41,10 +41,10 @@ constexpr T acos_approx(T x)
 {
     const T abs_x = Math::abs(x);
 
-    if(abs_x <= T(0.7))
+    if (abs_x <= T(0.7))
     {
         T value = acos_0_7(abs_x);
-        if(x < 0)
+        if (x < 0)
         {
             value = PI<T> - value;
         }
@@ -56,7 +56,7 @@ constexpr T acos_approx(T x)
         // image of u is [0, 0.38] approx
         const T u = Math::sqrt((1-abs_x)/2);
         T value = (PI<T> - 2*acos_0_7(u));
-        if(x < 0)
+        if (x < 0)
         {
             value = PI<T> - value;
         }

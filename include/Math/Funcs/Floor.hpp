@@ -14,7 +14,7 @@ requires(Core::IsFloatingPoint<T>)
 {
     const TestIntegerType i = TestIntegerType(value);
 
-    if(value < 0 && value != static_cast<T>(i))
+    if (value < 0 && value != static_cast<T>(i))
     {
         return i - 1;
     }

@@ -29,7 +29,7 @@ constexpr T atan_approx(T x)
     const T abs_x = Math::abs(x);
     const T sign_x = Math::sign(x);
 
-    if(abs_x > 3)
+    if (abs_x > 3)
     {
         return sign_x * ( PIOverTwo<T> - (1/abs_x) );
     }
