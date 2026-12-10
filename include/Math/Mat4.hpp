@@ -88,6 +88,20 @@ struct [[nodiscard]] Mat4
         };
     }
 
+    static constexpr Mat4 rotation_x(const f32 radians)
+    {
+        const f32 c = Math::cos(radians);
+        const f32 s = Math::sin(radians);
+
+        return Mat4
+        {
+            Vector4(1, 0, 0, 0),
+            Vector4(0, c, -s, 0),
+            Vector4(0, s, c, 0),
+            Vector4(0, 0, 0, 1)
+        };
+    }
+
     constexpr Mat4()
     {
         *this = identity();
@@ -132,20 +146,21 @@ struct [[nodiscard]] Mat4
         return output;
     }
 
-    constexpr Mat4& operator*=(const Mat4& mat)
+    constexpr Vector4 operator*(const Vector4& column)
     {
+        Vector4 result{};
+
         for (i32 i = 0; i < 4; ++i)
         {
-            for (i32 j = 0; j < 4; ++j)
-            {
-                matrix[i][j] =
-                    matrix[i][0] * mat[0][j] +
-                    matrix[i][1] * mat[1][j] +
-                    matrix[i][2] * mat[2][j] +
-                    matrix[i][3] * mat[3][j];
-            }
+            result[i] = matrix[i].dot(column);
         }
 
+        return result;
+    }
+
+    constexpr Mat4& operator*=(const Mat4& mat)
+    {
+        *this = (*this) * mat;
         return *this;
     }
 

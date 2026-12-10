@@ -5,10 +5,11 @@
 
 
 
-namespace Math::impl
+namespace Math
 {
 
-
+namespace impl
+{
 // atan(-x) = -atan(x)
 // |x| > 3 => atan(x) = (PI/2) - (1/x)
 // polynomial approximation for interval (0, 3)
@@ -37,6 +38,20 @@ constexpr T atan_approx(T x)
     {
         return sign_x * (a1*abs_x + a2*(abs_x*abs_x) + a3*(abs_x*abs_x*abs_x));
     }
+}
+
+}
+
+/*
+* Compute the atan(x).
+* @param r Angle in radians.
+* @returns [-PI/2, PI/2]
+*/
+template<typename T>
+requires(Core::IsArithmetic<T>)
+[[nodiscard]] constexpr T atan(T x)
+{
+    return impl::atan_approx<T>(x);
 }
 
 }

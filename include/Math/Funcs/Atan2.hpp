@@ -1,55 +1,56 @@
 #pragma once
 #include "Math/Constants.hpp"
 #include "Math/Funcs/Abs.hpp"
+#include "Math/Funcs/Atan.hpp"
 
 
 namespace Math::impl
 {
 
-// TODO: I don't know how this works.
+// https://en.wikipedia.org/wiki/Atan2#Definition_and_computation
 template<typename T>
 requires(Core::IsArithmetic<T>)
 constexpr T atan2_approx(T y, T x)
 {
-    if (x == T(0.0))
+    if (x == T(0))
     {
-        if (y > T(0.0))
+        if (y > T(0))
         {
             return PIOverTwo<T>;
         }
-        if (y < T(0.0))
+        if (y < T(0))
         {
             return -PIOverTwo<T>;
         }
-        return T(0.0f);
+        return T(0);
     }
 
-    T atan;
-    T z = y / x;
-
-    if (Math::abs(z) < T(1.0))
+    if (y == T(0))
     {
-        atan = z / (T(1.0) + (T(0.28) * z * z));
-        if (x < T(0.0))
+        if (x < T(0))
         {
-            if (y < T(0.0))
-            {
-                return atan - PI<T>;
-            }
-
-            return atan + PI<T>;
+           return PI<T>;
         }
+        return T(0);
+    }
+
+    T z = Math::atan(y / x);
+
+    if (x > T(0))
+    {
+        return z;
     }
     else
     {
-        atan = PIOverTwo<T> - (z / (z * z)) + T(0.28);
-        if (y < T(0.0))
+        if (y > T(0))
         {
-            return atan - PI<T>;
+            return z + PI<T>;
+        }
+        else
+        {
+            return z - PI<T>;
         }
     }
-
-    return atan;
 }
 
 }

@@ -272,13 +272,11 @@ requires(Core::IsArithmetic<T>)
     return impl::acos_approx(rads);
 }
 
-template<typename T>
-requires(Core::IsArithmetic<T>)
-[[nodiscard]] constexpr T atan(T x)
-{
-    return impl::atan_approx<T>(x);
-}
-
+/*
+* Compute the acos(x).
+* @param r Angle in radians.
+* @returns [-PI, PI]
+*/
 template<typename T>
 requires(Core::IsArithmetic<T>)
 [[nodiscard]] constexpr T atan2(T y, T x)

@@ -178,4 +178,3 @@ function(bread_package)
         "${CMAKE_PROJECT_SOURCE_DIR}/bread/include"
     )
 endfunction()
-

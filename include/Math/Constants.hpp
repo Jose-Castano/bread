@@ -12,6 +12,9 @@ template<typename T>
 inline constexpr T PI2 = T(2.0) * PI<T>;
 
 template<typename T>
+inline constexpr T ThreeHalfPI = T(3.0) * T(0.5) * PI<T>;
+
+template<typename T>
 inline constexpr T PIOverTwo = PI<T> * T(0.5);
 
 template<typename T>
