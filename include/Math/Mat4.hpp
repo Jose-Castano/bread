@@ -5,109 +5,115 @@
 
 
 // Mat4 is in row major
-struct [[nodiscard]] Mat4
+template<typename T>
+requires(Core::IsArithmetic<T>)
+struct [[nodiscard]] Mat4T
 {
-    Vector4 matrix[4];
+    using Type = T;
+    using Vector3Type = Vector3T<Type>;
+    using VectorType = Vector4T<Type>;
 
-    static constexpr Mat4 identity()
+    VectorType matrix[4];
+
+    static constexpr Mat4T identity()
     {
-        return Mat4
+        return Mat4T
         {
-            Vector4(1, 0, 0, 0),
-            Vector4(0, 1, 0, 0),
-            Vector4(0, 0, 1, 0),
-            Vector4(0, 0, 0, 1)
+            VectorType(1, 0, 0, 0),
+            VectorType(0, 1, 0, 0),
+            VectorType(0, 0, 1, 0),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 view(const Vector3& eye, const Vector3& target, const Vector3& up)
+    static constexpr Mat4T view(const Vector3Type& eye, const Vector3Type& target, const Vector3Type& up)
     {
-        Vector3 z = target - eye;
+        Vector3Type z = target - eye;
         z.normalize();
-        Vector3 x = Vector3::cross(up, z);
+        Vector3Type x = Vector3Type::cross(up, z);
         x.normalize();
-        Vector3 y = Vector3::cross(z, x);
+        Vector3Type y = Vector3Type::cross(z, x);
         y.normalize();
 
-        return Mat4
+        return Mat4T
         {
-            Vector4(x.x, x.y, x.z, -x.dot(eye)),
-            Vector4(y.x, y.y, y.z, -y.dot(eye)),
-            Vector4(z.x, z.y, z.z, -z.dot(eye)),
-            Vector4(0, 0, 0, 1)
+            VectorType(x.x, x.y, x.z, -x.dot(eye)),
+            VectorType(y.x, y.y, y.z, -y.dot(eye)),
+            VectorType(z.x, z.y, z.z, -z.dot(eye)),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 translation(const Vector3& t)
+    static constexpr Mat4T translation(const Vector3& t)
     {
-        return Mat4
+        return Mat4T
         {
-            Vector4(1, 0, 0, t.x),
-            Vector4(0, 1, 0, t.y),
-            Vector4(0, 0, 1, t.z),
-            Vector4(0, 0, 0, 1)
+            VectorType(1, 0, 0, t.x),
+            VectorType(0, 1, 0, t.y),
+            VectorType(0, 0, 1, t.z),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 scaling(const Vector3& s)
+    static constexpr Mat4T scaling(const Vector3& s)
     {
-        return Mat4
+        return Mat4T
         {
-            Vector4(s.x, 0, 0, 0),
-            Vector4(0, s.y, 0, 0),
-            Vector4(0, 0, s.z, 0),
-            Vector4(0, 0, 0, 1)
+            VectorType(s.x, 0, 0, 0),
+            VectorType(0, s.y, 0, 0),
+            VectorType(0, 0, s.z, 0),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 rotation_z(const f32 radians)
+    static constexpr Mat4T rotation_z(const Type radians)
     {
-        const f32 c = Math::cos(radians);
-        const f32 s = Math::sin(radians);
+        const Type c = Math::cos(radians);
+        const Type s = Math::sin(radians);
 
-        return Mat4
+        return Mat4T
         {
-            Vector4(c, -s, 0, 0),
-            Vector4(s, c, 0, 0),
-            Vector4(0, 0, 1, 0),
-            Vector4(0, 0, 0, 1)
+            VectorType(c, -s, 0, 0),
+            VectorType(s, c, 0, 0),
+            VectorType(0, 0, 1, 0),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 rotation_y(const f32 radians)
+    static constexpr Mat4T rotation_y(const Type radians)
     {
-        const f32 c = Math::cos(radians);
-        const f32 s = Math::sin(radians);
+        const Type c = Math::cos(radians);
+        const Type s = Math::sin(radians);
 
-        return Mat4
+        return Mat4T
         {
-            Vector4(c, 0, s, 0),
-            Vector4(0, 1, 0, 0),
-            Vector4(-s, 0, c, 0),
-            Vector4(0, 0, 0, 1)
+            VectorType(c, 0, s, 0),
+            VectorType(0, 1, 0, 0),
+            VectorType(-s, 0, c, 0),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    static constexpr Mat4 rotation_x(const f32 radians)
+    static constexpr Mat4T rotation_x(const Type radians)
     {
-        const f32 c = Math::cos(radians);
-        const f32 s = Math::sin(radians);
+        const Type c = Math::cos(radians);
+        const Type s = Math::sin(radians);
 
-        return Mat4
+        return Mat4T
         {
-            Vector4(1, 0, 0, 0),
-            Vector4(0, c, -s, 0),
-            Vector4(0, s, c, 0),
-            Vector4(0, 0, 0, 1)
+            VectorType(1, 0, 0, 0),
+            VectorType(0, c, -s, 0),
+            VectorType(0, s, c, 0),
+            VectorType(0, 0, 0, 1)
         };
     }
 
-    constexpr Mat4()
+    constexpr Mat4T()
     {
         *this = identity();
     }
 
-    constexpr Mat4(const Vector4& _00, const Vector4& _10, const Vector4& _20, const Vector4& _30)
+    constexpr Mat4T(const VectorType& _00, const VectorType& _10, const VectorType& _20, const VectorType& _30)
     {
         matrix[0] = _00;
         matrix[1] = _10;
@@ -115,21 +121,21 @@ struct [[nodiscard]] Mat4
         matrix[3] = _30;
     }
 
-    constexpr Vector4& operator[](usize index)
+    constexpr VectorType& operator[](usize index)
     {
         DebugAssert(index < 4, "index can only be 0, 1, 2 or 3");
         return matrix[index];
     }
 
-    constexpr const Vector4& operator[](usize index) const
+    constexpr const VectorType& operator[](usize index) const
     {
         DebugAssert(index < 4, "index can only be 0, 1, 2 or 3");
         return matrix[index];
     }
 
-    constexpr Mat4 operator*(const Mat4& mat)
+    constexpr Mat4T operator*(const Mat4T& mat) const
     {
-        Mat4 output = identity();
+        Mat4T output = identity();
 
         for (usize i = 0; i < 4; ++i)
         {
@@ -146,9 +152,9 @@ struct [[nodiscard]] Mat4
         return output;
     }
 
-    constexpr Vector4 operator*(const Vector4& column)
+    constexpr VectorType operator*(const VectorType& column) const
     {
-        Vector4 result{};
+        VectorType result{};
 
         for (i32 i = 0; i < 4; ++i)
         {
@@ -158,15 +164,15 @@ struct [[nodiscard]] Mat4
         return result;
     }
 
-    constexpr Mat4& operator*=(const Mat4& mat)
+    constexpr Mat4T& operator*=(const Mat4T& mat)
     {
         *this = (*this) * mat;
         return *this;
     }
 
-    constexpr Mat4 transposing()
+    constexpr Mat4T transposing()
     {
-        Mat4 transposed = {};
+        Mat4T transposed = {};
 
         for (i32 i = 0; i < 4; ++i)
         {
@@ -181,7 +187,7 @@ struct [[nodiscard]] Mat4
 
     constexpr void transpose()
     {
-        Mat4 transposed{};
+        Mat4T transposed{};
 
         for (i32 i = 0; i < 4; ++i)
         {
@@ -191,109 +197,109 @@ struct [[nodiscard]] Mat4
             }
         }
 
-		::new(this) Mat4(transposed);
+        Core::Mem::Placement(*this, transposed);
     }
 
-    constexpr void look_at(const Vector3& eye, const Vector3& target, const Vector3& up)
+    constexpr void look_at(const Vector3Type& eye, const Vector3Type& target, const Vector3Type& up)
     {
-        Vector3 z = target - eye;
+        Vector3Type z = target - eye;
         z.normalize();
-        Vector3 x = Vector3::cross(up, z);
+        Vector3Type x = Vector3Type::cross(up, z);
         x.normalize();
-        Vector3 y = Vector3::cross(z, x);
+        Vector3Type y = Vector3Type::cross(z, x);
         y.normalize();
 
-        matrix[0] = Vector4(x.x, x.y, x.z, -x.dot(eye));
-        matrix[1] = Vector4(y.x, y.y, y.z, -y.dot(eye));
-        matrix[2] = Vector4(z.x, z.y, z.z, -z.dot(eye));
-        matrix[3] = Vector4(0, 0, 0, 1);
+        matrix[0] = VectorType(x.x, x.y, x.z, -x.dot(eye));
+        matrix[1] = VectorType(y.x, y.y, y.z, -y.dot(eye));
+        matrix[2] = VectorType(z.x, z.y, z.z, -z.dot(eye));
+        matrix[3] = VectorType(0, 0, 0, 1);
     }
 
-    constexpr void translate(const Vector3& t)
+    constexpr void translate(const Vector3Type& t)
     {
         matrix[0][3] += t.x;
         matrix[1][3] += t.y;
         matrix[2][3] += t.z;
     }
 
-    constexpr void scale(const Vector3& s)
+    constexpr void scale(const Vector3Type& s)
     {
         matrix[0] *= s.x;
         matrix[1] *= s.y;
         matrix[2] *= s.z;
     }
 
-    constexpr Mat4 inverse()
+    constexpr Mat4T inverse()
     {
-        Mat4 m = *this;
-        Mat4 out = {};
-        f32 cof00 = m[1][1] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
+        Mat4T m = *this;
+        Mat4T out = {};
+        Type cof00 = m[1][1] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
                   m[1][2] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) +
                   m[1][3] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]);
 
-        f32 cof01 = -(m[1][0] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
+        Type cof01 = -(m[1][0] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
                         m[1][2] * (m[2][0] * m[3][3] - m[2][3] * m[3][0]) +
                         m[1][3] * (m[2][0] * m[3][2] - m[2][2] * m[3][0]));
 
-        f32 cof02 = m[1][0] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) -
+        Type cof02 = m[1][0] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) -
                     m[1][1] * (m[2][0] * m[3][3] - m[2][3] * m[3][0]) +
                     m[1][3] * (m[2][0] * m[3][1] - m[2][1] * m[3][0]);
 
-        f32 cof03 = -(m[1][0] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]) -
+        Type cof03 = -(m[1][0] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]) -
                         m[1][1] * (m[2][0] * m[3][2] - m[2][2] * m[3][0]) +
                         m[1][2] * (m[2][0] * m[3][1] - m[2][1] * m[3][0]));
 
-        f32 cof10 = -(m[0][1] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
+        Type cof10 = -(m[0][1] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
                         m[0][2] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) +
                         m[0][3] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]));
 
-        f32 cof11 = m[0][0] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
+        Type cof11 = m[0][0] * (m[2][2] * m[3][3] - m[2][3] * m[3][2]) -
                     m[0][2] * (m[2][0] * m[3][3] - m[2][3] * m[3][0]) +
                     m[0][3] * (m[2][0] * m[3][2] - m[2][2] * m[3][0]);
 
-        f32 cof12 = -(m[0][0] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) -
+        Type cof12 = -(m[0][0] * (m[2][1] * m[3][3] - m[2][3] * m[3][1]) -
                         m[0][1] * (m[2][0] * m[3][3] - m[2][3] * m[3][0]) +
                         m[0][3] * (m[2][0] * m[3][1] - m[2][1] * m[3][0]));
 
-        f32 cof13 = m[0][0] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]) -
+        Type cof13 = m[0][0] * (m[2][1] * m[3][2] - m[2][2] * m[3][1]) -
                     m[0][1] * (m[2][0] * m[3][2] - m[2][2] * m[3][0]) +
                     m[0][2] * (m[2][0] * m[3][1] - m[2][1] * m[3][0]);
 
-        f32 cof20 = m[0][1] * (m[1][2] * m[3][3] - m[1][3] * m[3][2]) -
+        Type cof20 = m[0][1] * (m[1][2] * m[3][3] - m[1][3] * m[3][2]) -
                     m[0][2] * (m[1][1] * m[3][3] - m[1][3] * m[3][1]) +
                     m[0][3] * (m[1][1] * m[3][2] - m[1][2] * m[3][1]);
 
-        f32 cof21 = -(m[0][0] * (m[1][2] * m[3][3] - m[1][3] * m[3][2]) -
+        Type cof21 = -(m[0][0] * (m[1][2] * m[3][3] - m[1][3] * m[3][2]) -
                         m[0][2] * (m[1][0] * m[3][3] - m[1][3] * m[3][0]) +
                         m[0][3] * (m[1][0] * m[3][2] - m[1][2] * m[3][0]));
 
-        f32 cof22 = m[0][0] * (m[1][1] * m[3][3] - m[1][3] * m[3][1]) -
+        Type cof22 = m[0][0] * (m[1][1] * m[3][3] - m[1][3] * m[3][1]) -
                     m[0][1] * (m[1][0] * m[3][3] - m[1][3] * m[3][0]) +
                     m[0][3] * (m[1][0] * m[3][1] - m[1][1] * m[3][0]);
 
-        f32 cof23 = -(m[0][0] * (m[1][1] * m[3][2] - m[1][2] * m[3][1]) -
+        Type cof23 = -(m[0][0] * (m[1][1] * m[3][2] - m[1][2] * m[3][1]) -
                         m[0][1] * (m[1][0] * m[3][2] - m[1][2] * m[3][0]) +
                         m[0][2] * (m[1][0] * m[3][1] - m[1][1] * m[3][0]));
 
-        f32 cof30 = -(m[0][1] * (m[1][2] * m[2][3] - m[1][3] * m[2][2]) -
+        Type cof30 = -(m[0][1] * (m[1][2] * m[2][3] - m[1][3] * m[2][2]) -
                         m[0][2] * (m[1][1] * m[2][3] - m[1][3] * m[2][1]) +
                         m[0][3] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]));
 
-        f32 cof31 = m[0][0] * (m[1][2] * m[2][3] - m[1][3] * m[2][2]) -
+        Type cof31 = m[0][0] * (m[1][2] * m[2][3] - m[1][3] * m[2][2]) -
                     m[0][2] * (m[1][0] * m[2][3] - m[1][3] * m[2][0]) +
                     m[0][3] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]);
 
-        f32 cof32 = -(m[0][0] * (m[1][1] * m[2][3] - m[1][3] * m[2][1]) -
+        Type cof32 = -(m[0][0] * (m[1][1] * m[2][3] - m[1][3] * m[2][1]) -
                         m[0][1] * (m[1][0] * m[2][3] - m[1][3] * m[2][0]) +
                         m[0][3] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]));
 
-        f32 cof33 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+        Type cof33 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
                     m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
                     m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
 
         // Determinant of the matrix
-        f32 det = m[0][0] * cof00 + m[0][1] * cof01 + m[0][2] * cof02 + m[0][3] * cof03;
-        if (det == 0.0f)
+        Type det = m[0][0] * cof00 + m[0][1] * cof01 + m[0][2] * cof02 + m[0][3] * cof03;
+        if (det == 0)
         {
             return identity();
         }
@@ -309,3 +315,5 @@ struct [[nodiscard]] Mat4
 
 
 };
+
+using Mat4 = Mat4T<f32>;
